@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Nathaniel's Almanac</title>
+<style>
+:root{color-scheme:light dark;--bg:#F3F0F7;--surf:#FFFFFF;--ink:#1E1829;--mute:#675D76;--line:#DCD4E7;--ex:#9A6B00;--good:#0F7566;--mix:#5E6590;--chal:#B4471F;--conf:#A3226F;--on:#fff;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#14111C;--surf:#1D1828;--ink:#EEE8DC;--mute:#A59DB8;--line:#2D2640;--ex:#E8B550;--good:#4CC7AF;--mix:#9EA5CF;--chal:#F2865C;--conf:#EA66B8;--on:#14111C}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+body{padding-bottom:78px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+header.top{padding:22px 0 6px}
+header.top h1{font:600 22px/1.2 var(--serif);margin:0}
+header.top p{margin:2px 0 0;color:var(--mute);font-size:13px}
+h2{font:600 20px/1.25 var(--serif);margin:26px 0 8px}
+h3{font:600 15px/1.3 var(--sans);margin:18px 0 6px}
+p{margin:6px 0}
+.mute{color:var(--mute)}.small{font-size:13px}
+.num{font-variant-numeric:tabular-nums}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs .in{display:flex;width:100%;max-width:640px}
+nav.tabs button{flex:1;text-align:center;padding:14px 0 12px;font-size:13px;color:var(--mute);border-top:3px solid transparent;margin-top:-1px}
+nav.tabs button[aria-current=true]{color:var(--ink);font-weight:600;border-top-color:var(--ink)}
+.datebar{display:flex;align-items:center;gap:8px;margin:14px 0 4px}
+.datebar .nav{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;text-align:center;line-height:38px;font-size:20px}
+.datebar .mid{flex:1;text-align:center;position:relative}
+.datebar .mid b{font:600 17px var(--serif);display:block}
+.datebar input[type=date]{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px}
+.hero{padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.hero .word{font:600 54px/1.02 var(--serif);letter-spacing:-.01em;margin:0}
+.hero .sub{color:var(--mute);margin:6px 0 12px}
+.c-ex{color:var(--ex)}.c-good{color:var(--good)}.c-mix{color:var(--mix)}.c-chal{color:var(--chal)}.c-conf{color:var(--conf)}
+.bg-ex{--c:var(--ex)}.bg-good{--c:var(--good)}.bg-mix{--c:var(--mix)}.bg-chal{--c:var(--chal)}.bg-conf{--c:var(--conf)}
+.lw{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+.lw dt{color:var(--mute)}.lw dd{margin:0}
+.sys{border-bottom:1px solid var(--line)}
+.sys summary{list-style:none;cursor:pointer;padding:12px 0;display:grid;grid-template-columns:1fr 92px;gap:2px 14px;align-items:center}
+.sys summary::-webkit-details-marker{display:none}
+.sys summary b{font-weight:600}
+.sys summary .hd{grid-column:1;color:var(--mute);font-size:13px}
+.sys summary .bar{grid-column:2;grid-row:1/3}
+.sys .body{padding:0 0 14px;font-size:14.5px}
+.sys .body p{margin:5px 0}
+.bar{height:8px;border-radius:4px;background:color-mix(in srgb,var(--mute) 20%,transparent);position:relative}
+.bar i{position:absolute;top:0;bottom:0;border-radius:4px}
+.bar::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.45}
+.bar i.p{left:50%;background:var(--good)}.bar i.n{right:50%;background:var(--chal)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
+.week button{text-align:center;padding:8px 0;border-radius:10px;border:1px solid var(--line);font-size:12px;background:color-mix(in srgb,var(--c,var(--mute)) 18%,var(--bg))}
+.week button b{display:block;font-size:17px;font-family:var(--serif)}
+.week button[aria-current=true]{outline:2px solid var(--ink)}
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:13.5px}
+.hours div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dotted var(--line)}
+.hours .fav{font-weight:700}.hours .fav span:last-child::after{content:" ★"}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0}
+.cal .h{font-size:11px;color:var(--mute);text-align:center}
+.cal button{aspect-ratio:1/1.05;border-radius:10px;padding:5px 5px;font-size:15px;font-family:var(--serif);background:color-mix(in srgb,var(--c,var(--mute)) 24%,var(--bg));border:1px solid color-mix(in srgb,var(--c,var(--mute)) 38%,var(--bg));position:relative;text-align:left}
+.cal button[aria-current=date]{outline:2px solid var(--ink);outline-offset:1px}
+.cal button small{position:absolute;right:4px;bottom:2px;font:11px var(--sans);color:var(--ink);opacity:.8}
+.cal button em{position:absolute;left:5px;bottom:2px;font:normal 10px var(--sans);color:var(--ink);opacity:.8}
+.cal .blank{visibility:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.dl{display:flex;flex-wrap:wrap;gap:6px}
+.dl button{border-radius:999px;padding:5px 11px;font-size:13px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--bg));background:color-mix(in srgb,var(--c) 16%,var(--bg))}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0}
+.seg button{flex:1;text-align:center;padding:8px 6px;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.yrow{display:grid;grid-template-columns:54px 1fr auto;gap:0 10px;width:100%;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}
+.yrow .y{font:600 19px var(--serif)}
+.yrow .t{font-size:12.5px;color:var(--mute);grid-column:2/4}
+.yrow .a{font-size:12.5px;color:var(--mute)}
+.yrow[aria-current=true]{background:color-mix(in srgb,var(--mute) 12%,transparent);margin:0 -10px;padding:11px 10px}
+.chip{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 55%,var(--bg));background:color-mix(in srgb,var(--c) 13%,var(--bg))}
+.mstrip{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:8px 0}
+.mstrip button{text-align:center;padding:8px 0 4px;border-radius:8px;font-size:11px;background:color-mix(in srgb,var(--c) 24%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 40%,var(--bg))}
+.rowt{padding:10px 0;border-bottom:1px solid var(--line)}
+.rowt .k{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.rowt p{font-size:14.5px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:12.5px}
+.acc{border-top:1px solid var(--line)}
+.acc>summary{list-style:none;cursor:pointer;font:600 20px var(--serif);padding:16px 0;display:flex;justify-content:space-between}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::after{content:"+";font-family:var(--sans);color:var(--mute)}
+.acc[open]>summary::after{content:"–"}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin:10px 0}
+.pillars div{border:1px solid var(--line);border-radius:12px;padding:10px 2px;background:var(--surf)}
+.pillars .zh{font:600 30px/1.1 "Songti SC","Noto Serif CJK SC",serif;display:block}
+.pillars small{display:block;color:var(--mute);font-size:11.5px;margin-top:3px}
+.pillars .dm{outline:2px solid var(--ink)}
+.mx{width:100%;max-width:380px;display:block;margin:6px auto}
+.mx text{font-family:var(--sans)}
+.mx .pt{cursor:pointer}
+.agegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:12px}
+.agegrid .c{border:1px solid var(--line);border-radius:8px;padding:5px 6px}
+.agegrid .c.now{background:var(--ink);color:var(--bg)}
+.agegrid .c b{display:block;font-size:11px;font-weight:500;opacity:.75}
+.note{border-left:3px solid var(--line);padding:2px 0 2px 12px;color:var(--mute);font-size:13.5px;margin:12px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chips button{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=text]{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surf);color:var(--ink)}
+.back{font-size:14px;color:var(--mute);padding:14px 0 0;display:block}
+.go{display:inline-block;margin-top:8px;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:14px;font-weight:600}
+@media(prefers-reduced-motion:no-preference){.hero .word{animation:rise .5s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+
+.msg{padding:10px 14px;border-radius:14px;margin:8px 0;max-width:92%;font-size:15px}
+.msg.u{margin-left:auto;background:var(--ink);color:var(--bg)}
+.msg.a{background:var(--surf);border:1px solid var(--line)}
+.askbox{display:flex;gap:8px;align-items:flex-end;margin:12px 0}
+.askbox textarea{flex:1;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink);resize:vertical}
+.askbox .go{margin:0;height:42px}.go[disabled]{opacity:.5}
+nav.tabs button{font-size:12px}
+
+/* neatness pass */
+header.top{padding:20px 0 4px}
+header.top h1{font-size:20px;letter-spacing:.01em}
+header.top p{font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+h2{font-size:12px;font-family:var(--sans);font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:30px 0 10px}
+h3{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:20px 0 8px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:0 16px}
+.card .sys:last-child{border-bottom:0}
+.sys summary{padding:14px 0}
+.sys summary .hd{line-height:1.35}
+.datebar{margin:16px 0 10px}
+.datebar .nav{background:var(--surf)}
+.hero{border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:color-mix(in srgb,var(--c) 9%,var(--bg));border-radius:20px;padding:20px 18px;margin:8px 0 14px}
+.hero .word{font-size:46px}
+.hero .sub{margin:4px 0 14px;font-size:15px}
+.lw{border-top:1px solid color-mix(in srgb,var(--c) 25%,var(--line));padding-top:12px;grid-template-columns:78px 1fr;font-size:14.5px}
+.lw dt{font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.week{margin:0 0 8px}
+.week button{background:color-mix(in srgb,var(--c,var(--mute)) 16%,var(--surf));border-color:color-mix(in srgb,var(--c,var(--mute)) 30%,var(--line))}
+.wkn{margin-top:4px}
+.cal{gap:6px}
+.cal button em{display:none}
+.cal button{border-radius:12px}
+.legend{margin-top:6px}
+.rowt{padding:12px 0}
+.rowt p{margin:4px 0 0;color:var(--ink)}
+.acc{border:1px solid var(--line);border-radius:16px;background:var(--surf);padding:0 16px;margin:12px 0;border-top:1px solid var(--line)}
+.acc>summary{font-size:18px;padding:15px 0}
+.acc[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.acc>:last-child{margin-bottom:16px}
+table{font-size:13.5px}
+tr:last-child td{border-bottom:0}
+.note{background:color-mix(in srgb,var(--mute) 10%,transparent);border:0;border-radius:12px;padding:10px 14px}
+.yrow{padding:13px 0}
+.back{padding:16px 0 4px}
+nav.tabs button{font-size:12px;padding:13px 0 11px}
+.msg{line-height:1.5}
+.chips button{background:var(--surf)}
+
+.radcard{padding:14px 16px 0}
+.radcard .seg{margin:0 0 12px}
+.rtitle{font:600 17px var(--serif);display:block}
+.radar{width:100%;max-width:380px;display:block;margin:2px auto 6px}
+
+</style></head><body>
+<main class="wrap" id="app"></main>
+<nav class="tabs" aria-label="Sections"><div class="in" id="tabs"></div></nav>
+<script>
+(function(root){
+'use strict';
+const BIRTH={y:2000,m:12,d:5};
+const D2R=Math.PI/180;
+const mod=(a,n)=>((a%n)+n)%n;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const jdn=(y,m,d)=>Math.floor(Date.UTC(y,m-1,d)/86400000)+2440588;
+const addDays=(o,n)=>{const t=new Date(Date.UTC(o.y,o.m-1,o.d+n));return {y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate()};};
+const dow=(y,m,d)=>new Date(Date.UTC(y,m-1,d)).getUTCDay();
+const dim=(y,m)=>new Date(Date.UTC(y,m,0)).getUTCDate();
+const ymd=(y,m,d)=>y*10000+m*100+d;
+
+/* ---------- astronomy (low precision, plenty for day-level) ---------- */
+function jdUT(y,m,d,h){return Date.UTC(y,m-1,d)/86400000+2440587.5+h/24;}
+function isDST(y,m,d){const s2=1+mod(7-dow(y,3,1),7)+7;const s1=1+mod(7-dow(y,11,1),7);return (m>3&&m<11)||(m===3&&d>=s2)||(m===11&&d<s1);}
+function noonJD(y,m,d){return jdUT(y,m,d,12+(isDST(y,m,d)?4:5));}
+function sunLon(jd){const T=(jd-2451545)/36525;const L0=280.46646+36000.76983*T;const M=357.52911+35999.05029*T;
+ const C=(1.914602-0.004817*T)*Math.sin(M*D2R)+0.019993*Math.sin(2*M*D2R)+0.000289*Math.sin(3*M*D2R);
+ const om=125.04-1934.136*T;return mod(L0+C-0.00569-0.00478*Math.sin(om*D2R),360);}
+function moonLon(jd){const T=(jd-2451545)/36525;const s=x=>Math.sin(x*D2R);
+ const Lp=218.3164477+481267.88123421*T,D=297.8501921+445267.1114034*T,M=357.5291092+35999.0502909*T,Mp=134.9633964+477198.8675055*T,F=93.272095+483202.0175233*T;
+ return mod(Lp+6.289*s(Mp)+1.274*s(2*D-Mp)+0.658*s(2*D)+0.214*s(2*Mp)-0.186*s(M)-0.114*s(2*F)+0.059*s(2*D-2*Mp)+0.057*s(2*D-M-Mp)+0.053*s(2*D+Mp)+0.046*s(2*D-M)+0.041*s(M-Mp)-0.035*s(D)-0.03*s(M+Mp),360);}
+function sunTimes(y,m,d){ // New York sunrise/sunset as JS Dates
+ const lat=40.7667,lw=-73.87;const n=jdn(y,m,d)-2451545+0.0008;const Js=n-lw/360;
+ const M=mod(357.5291+0.98560028*Js,360);const C=1.9148*Math.sin(M*D2R)+0.02*Math.sin(2*M*D2R)+0.0003*Math.sin(3*M*D2R);
+ const lam=mod(M+C+180+102.9372,360);const Jt=2451545+Js+0.0053*Math.sin(M*D2R)-0.0069*Math.sin(2*lam*D2R);
+ const dec=Math.asin(Math.sin(lam*D2R)*Math.sin(23.44*D2R));
+ const w=Math.acos((Math.sin(-0.833*D2R)-Math.sin(lat*D2R)*Math.sin(dec))/(Math.cos(lat*D2R)*Math.cos(dec)))/D2R;
+ const toD=j=>new Date((j-2440587.5)*86400000);return {rise:toD(Jt-w/360),set:toD(Jt+w/360)};}
+
+/* ---------- Mercury retrograde + lunar new year tables (precomputed) ---------- */
+const DATA={"merc":[[19990310,19990402],[19990713,19990806],[19991105,19991125],[20000221,20000315],[20000623,20000717],[20001018,20001108],[20010204,20010225],[20010604,20010628],[20011002,20011023],[20020119,20020208],[20020516,20020608],[20020915,20021007],[20030103,20030123],[20030426,20030520],[20030828,20030920],[20031217,20040106],[20040407,20040430],[20040810,20040902],[20041130,20041220],[20050320,20050412],[20050723,20050816],[20051114,20051204],[20060303,20060325],[20060705,20060729],[20061029,20061118],[20070214,20070308],[20070616,20070710],[20071012,20071102],[20080129,20080219],[20080526,20080619],[20080924,20081016],[20090111,20090201],[20090507,20090531],[20090907,20090929],[20091226,20100115],[20100418,20100512],[20100821,20100913],[20101210,20101230],[20110331,20110423],[20110803,20110827],[20111124,20111214],[20120312,20120404],[20120715,20120808],[20121107,20121127],[20130223,20130318],[20130626,20130721],[20131021,20131111],[20140207,20140228],[20140607,20140701],[20141004,20141026],[20150121,20150211],[20150519,20150612],[20150918,20151009],[20160105,20160126],[20160428,20160522],[20160830,20160922],[20161219,20170108],[20170410,20170503],[20170813,20170905],[20171203,20171223],[20180323,20180415],[20180726,20180819],[20181117,20181207],[20190306,20190328],[20190708,20190801],[20191031,20191121],[20200217,20200310],[20200618,20200712],[20201014,20201103],[20210130,20210221],[20210530,20210623],[20210927,20211018],[20220114,20220204],[20220510,20220603],[20220910,20221002],[20221229,20230118],[20230421,20230515],[20230824,20230916],[20231213,20240102],[20240402,20240425],[20240805,20240829],[20241126,20241216],[20250315,20250407],[20250718,20250811],[20251110,20251129],[20260226,20260321],[20260629,20260724],[20261024,20261113],[20270209,20270303],[20270611,20270705],[20271007,20271028],[20280124,20280214],[20280521,20280614],[20280919,20281011],[20290107,20290128],[20290502,20290526],[20290902,20290925],[20291222,20300111],[20300413,20300507],[20300816,20300908],[20301206,20301226],[20310326,20310418],[20310729,20310822],[20311120,20311209],[20320307,20320330],[20320710,20320803],[20321102,20321122],[20330219,20330313],[20330621,20330715],[20331017,20331106],[20340202,20340224],[20340602,20340626],[20340930,20341021],[20350117,20350207],[20350514,20350606],[20350913,20351005],[20360101,20360121],[20360423,20360517],[20360826,20360917],[20361215,20370104],[20370405,20370428],[20370808,20370901],[20371129,20371218],[20380318,20380410],[20380721,20380814],[20381112,20381202],[20390301,20390324],[20390703,20390727],[20391027,20391116],[20400212,20400305],[20400613,20400707],[20401009,20401030],[20410126,20410216],[20410524,20410617],[20410922,20411014],[20420110,20420130],[20420505,20420529],[20420905,20420928],[20421225,20430114],[20430416,20430510],[20430819,20430911],[20431209,20431228],[20440328,20440420],[20440731,20440824],[20441121,20441211],[20450310,20450402],[20450713,20450806],[20451105,20451125],[20460222,20460316],[20460624,20460719],[20461020,20461109],[20470205,20470227],[20470605,20470629],[20471003,20471024],[20480120,20480210],[20480516,20480609],[20480915,20481007],[20490103,20490123],[20490427,20490520],[20490829,20490920],[20491218,20500107],[20500408,20500502],[20500811,20500904],[20501201,20501221],[20510321,20510413],[20510724,20510817],[20511115,20511205],[20520303,20520326],[20520705,20520729],[20521029,20521118],[20530214,20530308],[20530616,20530710],[20531012,20531102],[20540129,20540219],[20540528,20540621],[20540925,20541017],[20550113,20550202],[20550508,20550601],[20550908,20551001],[20551228,20560117],[20560418,20560512],[20560821,20560913],[20561210,20561230],[20570331,20570423],[20570803,20570827],[20571124,20571214],[20580313,20580405],[20580716,20580809],[20581108,20581128],[20590224,20590319],[20590628,20590722],[20591022,20591112],[20600208,20600301],[20600608,20600702],[20601005,20601026],[20610122,20610212],[20610519,20610612],[20610918,20611010],[20620106,20620126],[20620430,20620524],[20620901,20620923],[20621220,20630109],[20630411,20630505],[20630814,20630906],[20631204,20631224],[20640323,20640415],[20640726,20640819],[20641117,20641207],[20650306,20650329],[20650708,20650801],[20651101,20651121],[20660217,20660311],[20660619,20660713],[20661015,20661105],[20670201,20670222],[20670531,20670624],[20670928,20671020],[20680115,20680205],[20680511,20680603],[20680910,20681002],[20681229,20690119],[20690421,20690515],[20690824,20690916],[20691213,20700102],[20700403,20700427],[20700806,20700830],[20701127,20701217],[20710316,20710408],[20710719,20710812],[20711111,20711201],[20720227,20720321],[20720630,20720724],[20721024,20721114],[20730210,20730304],[20730611,20730705],[20731008,20731029],[20740124,20740215],[20740522,20740615],[20740921,20741012],[20750108,20750129],[20750503,20750527],[20750903,20750926],[20751223,20760112],[20760413,20760507],[20760816,20760908],[20761206,20761226],[20770326,20770418],[20770729,20770822],[20771120,20771210],[20780309,20780401],[20780711,20780804],[20781103,20781124],[20790220,20790314],[20790622,20790717],[20791018,20791107],[20800203,20800225],[20800602,20800626],[20800930,20801021],[20810117,20810207],[20810514,20810607],[20810913,20811005],[20820101,20820121],[20820425,20820518],[20820827,20820919],[20821216,20830105],[20830406,20830430],[20830809,20830902],[20831130,20831220],[20840318,20840411],[20840721,20840814],[20841113,20841202],[20850301,20850324],[20850703,20850727],[20851027,20851116],[20860213,20860306],[20860614,20860708],[20861010,20861031],[20870127,20870217],[20870526,20870619],[20870924,20871015],[20880111,20880201],[20880505,20880529],[20880905,20880928],[20881225,20890114],[20890416,20890510],[20890819,20890911],[20891209,20891229],[20900329,20900422],[20900801,20900825],[20901123,20901212],[20910312,20910404],[20910714,20910807],[20911106,20911126],[20920223,20920316],[20920625,20920719],[20921020,20921109],[20930205,20930227],[20930606,20930630],[20931003,20931024],[20940120,20940210],[20940517,20940610],[20940916,20941008],[20950104,20950124],[20950428,20950522],[20950830,20950922],[20951219,20960108],[20960408,20960502],[20960811,20960904],[20961202,20961221],[20970321,20970414],[20970724,20970817],[20971115,20971205],[20980304,20980327],[20980706,20980730],[20981030,20981119],[20990215,20990309],[20990617,20990711],[20991013,20991103],[21000130,21000220],[21000529,21000622],[21000927,21001018]],"ev":[["Pluto","Sun",0,[20001223,20010623,20011021]],["Jupiter","Sun",180,[20010502]],["Jupiter","Moon",90,[20010625]],["Jupiter","Asc",90,[20010729]],["Jupiter","MC",0,[20010802]],["Saturn","Sun",180,[20010818,20011110,20020501]],["Saturn","Moon",90,[20020811,20021215,20030430]],["Saturn","Asc",90,[20030701]],["Saturn","MC",0,[20030705]],["Jupiter","Jupiter",90,[20030921]],["Jupiter","Sun",90,[20031104,20040309,20040703]],["Jupiter","Moon",180,[20040907]],["Jupiter","Asc",0,[20041013]],["Jupiter","MC",90,[20041015]],["Pluto","Moon",90,[20060201,20060530,20061202]],["Uranus","Sun",90,[20060426,20060818,20070214]],["Jupiter","Jupiter",180,[20061220]],["Jupiter","Sun",0,[20070131,20070618,20070928]],["Saturn","Saturn",90,[20070805]],["Jupiter","Moon",90,[20071201]],["Jupiter","Asc",90,[20080104]],["Jupiter","MC",180,[20080106]],["Saturn","Sun",90,[20080918]],["Uranus","Moon",0,[20090522,20090814,20100308]],["Saturn","Moon",180,[20090927]],["Saturn","Asc",0,[20091210,20100220,20100827]],["Saturn","MC",90,[20091220,20100210,20100902]],["Pluto","Asc",90,[20100107,20100720,20101107]],["Pluto","MC",180,[20100123,20100630,20101125]],["Jupiter","Jupiter",90,[20100212]],["Jupiter","Sun",90,[20100318]],["Jupiter","Moon",0,[20100513,20101012,20101229]],["Jupiter","Asc",180,[20110211]],["Jupiter","MC",90,[20110213]],["Uranus","Asc",180,[20110520,20110903,20120309]],["Uranus","MC",90,[20110605,20110816,20120317]],["Jupiter","Jupiter",0,[20120707]],["Jupiter","Sun",180,[20120824,20121116,20130413]],["Jupiter","Moon",90,[20130610]],["Jupiter","Asc",90,[20130712]],["Jupiter","MC",0,[20130716]],["Saturn","Saturn",180,[20141124]],["Jupiter","Jupiter",90,[20150906]],["Jupiter","Sun",90,[20151016,20160425,20160527]],["Saturn","Sun",0,[20160128,20160529,20161026]],["Jupiter","Moon",180,[20160823]],["Jupiter","Asc",0,[20160928]],["Jupiter","MC",90,[20160930]],["Saturn","Moon",90,[20170219,20170526,20171116]],["Neptune","Sun",90,[20170430,20170806,20180226]],["Saturn","Asc",90,[20180121,20180801,20181014]],["Saturn","MC",180,[20180127,20180722,20181022]],["Jupiter","Jupiter",180,[20181203]],["Jupiter","Sun",0,[20190112]],["Jupiter","Moon",90,[20191116]],["Jupiter","Asc",90,[20191220]],["Jupiter","MC",180,[20191222]],["Jupiter","Jupiter",90,[20220126]],["Jupiter","Sun",90,[20220301]],["Jupiter","Moon",0,[20220424]],["Jupiter","Asc",180,[20220601,20220927,20230119]],["Jupiter","MC",90,[20220605,20220923,20230123]],["Uranus","Uranus",90,[20220705,20221017,20230423]],["Saturn","Saturn",90,[20230208]],["Neptune","Moon",0,[20230413,20230926,20240213]],["Saturn","Sun",90,[20240403,20241012,20241221]],["Jupiter","Jupiter",0,[20240620]],["Jupiter","Sun",180,[20240730,20241229,20250317]],["Saturn","Moon",0,[20250416,20251025,20260101]],["Jupiter","Moon",90,[20250524]],["Jupiter","Asc",90,[20250627]],["Jupiter","MC",0,[20250629]],["Saturn","Asc",180,[20260318]],["Saturn","MC",90,[20260322]],["Neptune","Asc",180,[20260519,20260829,20270317]],["Neptune","MC",90,[20260614,20260801,20270331,20271106,20280125]],["Jupiter","Jupiter",90,[20270822]],["Jupiter","Sun",90,[20270929]],["Jupiter","Moon",180,[20271216,20280212,20280806]],["Uranus","Sun",180,[20280820,20281021,20290529]],["Jupiter","Asc",0,[20280913]],["Jupiter","MC",90,[20280915]],["Saturn","Saturn",0,[20300508]],["Jupiter","Jupiter",180,[20301118]],["Jupiter","Sun",0,[20301226]],["Jupiter","Moon",90,[20310304,20310531,20311028]],["Saturn","Sun",180,[20310616]],["Uranus","Moon",90,[20310815,20311123,20320531]],["Jupiter","Asc",90,[20311205]],["Jupiter","MC",180,[20311207]],["Saturn","Moon",90,[20320616]],["Saturn","Asc",90,[20320817,20321225,20330506]],["Saturn","MC",0,[20320823,20321217,20330512]],["Jupiter","Jupiter",90,[20330524,20330729,20340107]],["Uranus","Asc",90,[20330729,20340101,20340517]],["Uranus","MC",0,[20330808,20331220,20340527]],["Jupiter","Sun",90,[20340214]],["Jupiter","Moon",0,[20340407]],["Jupiter","Asc",180,[20340511]],["Jupiter","MC",90,[20340513,20341115,20341215]],["Jupiter","Jupiter",0,[20360603]],["Jupiter","Sun",180,[20360711]],["Saturn","Saturn",90,[20360917,20370330,20370527]],["Jupiter","Moon",90,[20370507]],["Jupiter","Asc",90,[20370612]],["Jupiter","MC",0,[20370614]],["Saturn","Sun",90,[20371107,20380219,20380729]],["Saturn","Moon",180,[20381112,20390312,20390805]],["Jupiter","Jupiter",90,[20390807]],["Jupiter","Sun",90,[20390914]],["Saturn","Asc",0,[20391008]],["Saturn","MC",90,[20391012]],["Jupiter","Moon",180,[20391117,20400322,20400716]],["Neptune","Neptune",90,[20400614,20401006,20410414]],["Jupiter","Asc",0,[20400827]],["Jupiter","MC",90,[20400831]],["Jupiter","Jupiter",180,[20421103]],["Jupiter","Sun",0,[20421211]],["Jupiter","Moon",90,[20430207,20430709,20431003]],["Uranus","Uranus",180,[20430818,20440408,20440514]],["Jupiter","Asc",90,[20431118]],["Jupiter","MC",180,[20431120]],["Saturn","Saturn",180,[20440105,20440520,20441003]],["Jupiter","Jupiter",90,[20450425,20450912,20451215]],["Saturn","Sun",0,[20451205]],["Jupiter","Sun",90,[20460128]],["Jupiter","Moon",0,[20460321]],["Jupiter","Asc",180,[20460422]],["Jupiter","MC",90,[20460426]],["Saturn","Moon",90,[20461226]],["Saturn","Asc",90,[20470318,20470511,20471205]],["Saturn","MC",180,[20470407,20470423,20471209]],["Jupiter","Jupiter",0,[20480519]],["Jupiter","Sun",180,[20480624]],["Jupiter","Moon",90,[20480825,20481215,20490418]],["Uranus","Sun",90,[20481018,20490301,20490804]],["Jupiter","Asc",90,[20490526]],["Jupiter","MC",0,[20490530]],["Jupiter","Jupiter",90,[20510721]],["Jupiter","Sun",90,[20510830]],["Uranus","Moon",180,[20510929,20520506,20520701]],["Jupiter","Moon",180,[20511029,20520508,20520607]],["Jupiter","Asc",0,[20511216,20520228,20520810]],["Jupiter","MC",90,[20511222,20520222,20520812]],["Saturn","Saturn",90,[20520317,20520921,20521208]],["Uranus","Asc",0,[20521124,20530228,20530906]],["Uranus","MC",90,[20521208,20530212,20530914]],["Pluto","Sun",90,[20530505,20530726,20540313,20541001,20550123]],["Saturn","Sun",90,[20530604,20530718,20540211]],["Jupiter","Jupiter",180,[20540305,20540412,20541017]],["Saturn","Moon",0,[20540617,20540731,20550224]],["Jupiter","Sun",0,[20541126]],["Jupiter","Moon",90,[20550121]],["Jupiter","Asc",90,[20550304,20550620,20551030]],["Jupiter","MC",180,[20550308,20550616,20551101]],["Saturn","Asc",180,[20550427,20551028,20560114]],["Saturn","MC",90,[20550501,20551020,20560122]],["Jupiter","Jupiter",90,[20570406]],["Jupiter","Sun",90,[20570522,20570822,20580109]],["Jupiter","Moon",0,[20580306]],["Jupiter","Asc",180,[20580407]],["Jupiter","MC",90,[20580409]],["Neptune","Sun",180,[20580618,20590102,20590416]],["Saturn","Saturn",0,[20590617,20600105,20600222]],["Jupiter","Jupiter",0,[20600504]],["Jupiter","Sun",180,[20600609]],["Saturn","Sun",180,[20600731,20601202,20610419]],["Jupiter","Moon",90,[20600804,20610129,20610314]],["Jupiter","Asc",90,[20600921,20601126,20610509]],["Jupiter","MC",0,[20600927,20601120,20610511]],["Saturn","Moon",90,[20610728]]]};
+function mercRx(y,m,d){const k=ymd(y,m,d);for(const p of DATA.merc){if(k>=p[0]&&k<=p[1])return p;}return null;}
+
+/* ---------- Zodiac ---------- */
+const SIGNS=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+const GLYPH=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'].map(g=>g+'\uFE0E');
+const ASP_NAME=['conjunct','semi-sextile','sextile','square','trine','quincunx','opposite','quincunx','trine','square','sextile','semi-sextile'];
+const ASP_SUN=[2,0,1,-1,2,-0.5,-1,-0.5,2,-1,1,0];
+const MOON_TIP=[
+['Start things, move your body, take the first step.','Snapping at people, rushing.'],
+['Money, food, comfort, steady work.','Stubbornness, overspending.'],
+['Writing, calls, learning, short trips.','Scattered focus, gossip.'],
+['Home, family, cooking, emotional honesty.','Moodiness, taking things personally.'],
+['Be visible, create, lead, play.','Pride and drama.'],
+['Organize, health routines, detail work.','Over-criticizing yourself or others.'],
+['Partnerships, negotiation, beauty, fairness.','Indecision, people-pleasing.'],
+['Deep work, research, shared money, intimacy.','Power struggles, jealousy.'],
+['Big-picture planning, travel, teaching, faith in the plan.','Overpromising, blunt words.'],
+['Career moves, discipline, long-term plans.','Workaholism, coldness.'],
+['Networking, tech, unconventional ideas, community.','Detachment, aloofness.'],
+['Rest, art, music, spiritual practice.','Escapism, vague promises.']];
+const NATAL={Sun:253.42,Moon:355.79,Mercury:242.17,Venus:296.36,Mars:199.03,Jupiter:65.17,Saturn:56.22,Uranus:317.55,Neptune:304.49,Pluto:252.76,'N.Node':107.11,Asc:183.36,MC:93.89};
+const NATAL_RX={Jupiter:1,Saturn:1};
+
+/* ---------- Numerology ---------- */
+function rd(n,keep=true){while(n>9){if(keep&&(n===11||n===22||n===33))return n;n=String(n).split('').reduce((a,c)=>a+ +c,0);}return n;}
+const PY_VAL=c=>((c.charCodeAt(0)-65)%9)+1;
+const CH_VAL={A:1,B:2,C:3,D:4,E:5,F:8,G:3,H:5,I:1,J:1,K:2,L:3,M:4,N:5,O:7,P:8,Q:1,R:2,S:3,T:4,U:6,V:6,W:6,X:5,Y:1,Z:7};
+const CH_PLANET={1:'Sun',2:'Moon',3:'Jupiter',4:'Uranus',5:'Mercury',6:'Venus',7:'Neptune',8:'Saturn',9:'Mars'};
+function nameNums(name){
+ const L=name.toUpperCase().replace(/[^A-Z]/g,'');const V=L.split('').filter(c=>'AEIOU'.includes(c));
+ const sum=a=>a.reduce((t,c)=>t+PY_VAL(c),0);
+ const tot=sum(L.split('')),vow=sum(V),con=tot-vow;
+ const chT=L.split('').reduce((t,c)=>t+CH_VAL[c],0);
+ const words=name.trim().split(/\s+/).map(w=>({w,py:w.toUpperCase().replace(/[^A-Z]/g,'').split('').reduce((t,c)=>t+PY_VAL(c),0),ch:w.toUpperCase().replace(/[^A-Z]/g,'').split('').reduce((t,c)=>t+CH_VAL[c],0)}));
+ return {expression:rd(tot),expressionRaw:tot,soul:rd(vow),soulRaw:vow,personality:rd(con),personalityRaw:con,chCompound:chT,chNumber:rd(chT,false),words};}
+const lifePath=rd(rd(BIRTH.m,false)+rd(BIRTH.d,false)+rd(BIRTH.y,false));
+function personalYear(y){return rd(rd(BIRTH.m,false)+rd(BIRTH.d,false)+rd(y,false));}
+function personalMonth(y,m){return rd(rd(personalYear(y),false)+m,false);}
+function personalDay(y,m,d){return rd(personalMonth(y,m)+d);}
+const NUM_EASE={1:2,2:-1,3:1,4:-1,5:2,6:0,7:0,8:1,9:-1,11:1,22:1,33:0};
+const NUM_DAY={
+1:['Initiate. Put your name on something.','Start, decide, lead.','Going it alone out of pride.'],
+2:['Cooperate. Details and diplomacy.','Listen, partner, wait for the right moment.','Forcing outcomes; over-sensitivity.'],
+3:['Express. Social, creative, light.','Write, speak, create, connect.','Scattering your energy.'],
+4:['Build. Systems, paperwork, foundations.','Organize, plan, finish chores.','Feeling boxed in; rigidity.'],
+5:['Move. Change, travel, freedom. This is your birthday number.','Try new things, travel, sell, network.','Impulsive spending, restlessness.'],
+6:['Care. Home, family, responsibility.','Show up for people, tidy and beautify your space.','Over-giving; resentment.'],
+7:['Reflect. Study, solitude, inner work.','Research, rest, pray, meditate.','Withdrawing from people who need you.'],
+8:['Power. Money, business, authority.','Negotiate, invest, take charge.','Control issues, workaholism.'],
+9:['Release. Wrap up, forgive, give.','Finish things, donate, forgive, clear out.','Starting major new ventures.'],
+11:['Illumination. Heightened intuition.','Trust hunches, inspire others.','Nervous overwhelm.'],
+22:['Master builder. Big plans can become real.','Build something lasting.','Perfectionist pressure.'],
+33:['Master teacher. Compassion in action.','Serve, teach, heal.','Taking on everyone\'s burdens.']};
+const NUM_YEAR={
+1:'New nine-year cycle. Plant seeds, start boldly, become independent.',
+2:'Patience and partnership. Slow growth, details, relationships deepen.',
+3:'Expression, social life, creativity and visibility grow.',
+4:'Foundations and hard work. Systems, health, discipline pay off later.',
+5:'Change, travel and freedom. Expect the unexpected; stay flexible.',
+6:'Home, love and responsibility. Family, community, commitments.',
+7:'Introspection and study. Rest, spiritual growth, quiet progress.',
+8:'Career, money and authority. Results (and reckonings) arrive.',
+9:'Completion. Endings, release, forgiveness before a new cycle.',
+11:'Spiritual awakening and heightened sensitivity.',
+22:'Large-scale building. Turn vision into structure.'};
+const LP_TEXT={1:'Pioneer. Independent, driven and built to lead; the lesson is leading without isolating yourself.',
+2:'Diplomat.',3:'Communicator.',4:'Builder.',5:'Explorer.',6:'Nurturer.',7:'Seeker.',8:'Powerhouse.',9:'Humanitarian.',11:'Visionary.',22:'Master builder.'};
+const NAME_TEXT={
+1:'Leader, self-starter, original.',2:'Peacemaker, partner, sensitive to people.',3:'Creative, expressive, charismatic.',4:'Builder: loyal, practical, disciplined.',
+5:'Adaptable, curious, persuasive.',6:'Protector, responsible, devoted to family and beauty.',7:'Thinker, analyst, private.',8:'Executive power, ambition, material mastery.',9:'Idealist, generous, broad-minded.',11:'Intuitive messenger.',22:'Master builder of large visions.'};
+
+/* ---------- Matrix of Destiny ---------- */
+const r22=n=>{while(n>22)n=String(n).split('').reduce((a,c)=>a+ +c,0);return n;};
+function matrixPoints(){
+ const A=r22(BIRTH.d),B=r22(BIRTH.m),C=r22(String(BIRTH.y).split('').reduce((a,c)=>a+ +c,0)),D=r22(A+B+C),E=r22(A+B+C+D);
+ const F=r22(A+B),G=r22(B+C),H=r22(C+D),I=r22(D+A);
+ const sky=r22(B+D),earth=r22(A+C),personal=r22(sky+earth),male=r22(F+H),female=r22(G+I),social=r22(male+female),spiritual=r22(personal+social);
+ return {A,B,C,D,E,F,G,H,I,sky,earth,personal,male,female,social,spiritual};}
+const MX=matrixPoints();
+const MAIN=[MX.A,MX.F,MX.B,MX.G,MX.C,MX.H,MX.D,MX.I];
+const MAIN_KEY=['A','F','B','G','C','H','D','I'];
+const WHEEL=(()=>{const w=[];for(let k=0;k<8;k++){const X=MAIN[k],Y=MAIN[(k+1)%8],mid=r22(X+Y);w.push(X,r22(X+mid),mid,r22(mid+Y));}return w;})();
+const ageAt=(y,m,d)=>(jdn(y,m,d)-jdn(BIRTH.y,BIRTH.m,BIRTH.d))/365.2425;
+function matrixAt(age){if(age<0)return null;const i=Math.floor(age/2.5);return {arc:WHEEL[i%32],start:i*2.5,end:i*2.5+2.5,idx:i};}
+const ARC=[null,
+['The Magician','Will, skill, starting things from nothing.','Manipulation, scattered focus.','Pitch, launch, learn a skill.'],
+['The High Priestess','Intuition, secrets, inner knowing.','Passivity, withholding.','Listen, research, trust your gut.'],
+['The Empress','Creativity, abundance, nurturing.','Overindulgence, smothering.','Create, host, enjoy, nurture.'],
+['The Emperor','Structure, authority, building.','Control, rigidity.','Plan, lead, decide, set rules.'],
+['The Hierophant','Teaching, tradition, mentors.','Dogma, conformity.','Study, mentor, honor a ritual.'],
+['The Lovers','Choice, love, aligned values.','Indecision, dependency.','Relationships, decisions of the heart.'],
+['The Chariot','Drive, victory through discipline.','Aggression, burnout.','Push projects forward, travel.'],
+['Justice','Fairness, karma, truth, balance.','Harsh judgment, rigidity.','Contracts, accounts, honest talks.'],
+['The Hermit','Solitude, wisdom, depth.','Isolation, avoidance.','Reflect, retreat, study alone.'],
+['Wheel of Fortune','Cycles, luck, perfect timing.','Fatalism, gambling.','Take a calculated chance; adapt.'],
+['Strength','Courage, gentle power, self-mastery.','Pride, forcing things.','Hard conversations, discipline, training.'],
+['The Hanged Man','Surrender, a new perspective.','Stuckness, martyrdom.','Pause, reframe, let things unfold.'],
+['Death','Endings, transformation, release.','Clinging to what is over.','Clear out, end what is finished.'],
+['Temperance','Moderation, healing, flow.','Extremes, impatience.','Heal, blend, integrate, rest well.'],
+['The Devil','Desire, ambition, attachments.','Addiction, bondage.','Examine habits and money honestly.'],
+['The Tower','Sudden change, truth breaking in.','Crisis, resistance to change.','Expect surprises; do not force.'],
+['The Star','Hope, inspiration, healing.','Wishful thinking.','Visionary work, self-care, hope.'],
+['The Moon','Dreams, intuition, the unconscious.','Fear, illusion, confusion.','Rest and make art; delay big decisions.'],
+['The Sun','Joy, success, vitality.','Ego, overexposure.','Be visible, celebrate, enjoy life.'],
+['Judgement','Awakening, calling, reckoning.','Self-judgment, guilt.','Forgive, answer a calling.'],
+['The World','Completion, integration, reward.','Stagnation, unfinished loops.','Finish, travel, celebrate wins.'],
+['The Fool','Leap of faith, new paths.','Recklessness.','Try something new; stay light.']];
+const ARC_EASE=[0,1,0,1,1,0,1,1,0,-0.5,1,1,-1,-1,1,-1,-1,1,-1,1,0,1,0];
+const clampS=v=>clamp(Math.round(v*4)/4,-2,2);
+function matrixDay(y,m,d,age){
+ const per=matrixAt(age);if(!per)return {score:0,none:true};
+ const dayArc=r22(per.arc+d+m);
+ const s=clampS(ARC_EASE[dayArc]*1.25+ARC_EASE[per.arc]*0.5);
+ return {score:s,per,dayArc,head:'Day arcana '+dayArc+' · '+ARC[dayArc][0],
+  lines:['Your life period (ages '+per.start+' to '+per.end+') is arcana '+per.arc+', '+ARC[per.arc][0]+': '+ARC[per.arc][1],
+   'Daily overlay (period + date) gives arcana '+dayArc+', '+ARC[dayArc][0]+': '+ARC[dayArc][1]],
+  doIt:ARC[dayArc][3],avoid:ARC[dayArc][2]};}
+
+/* ---------- Chinese / Bazi ---------- */
+const STEM=['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'],STEM_P=['Jia','Yi','Bing','Ding','Wu','Ji','Geng','Xin','Ren','Gui'];
+const BR=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'],BR_P=['Zi','Chou','Yin','Mao','Chen','Si','Wu','Wei','Shen','You','Xu','Hai'];
+const ANIMAL=['Rat','Ox','Tiger','Rabbit','Dragon','Snake','Horse','Goat','Monkey','Rooster','Dog','Pig'];
+const ELEM=['Wood','Fire','Earth','Metal','Water'];
+const STEM_E=[0,0,1,1,2,2,3,3,4,4];
+const BR_E=[4,2,0,0,2,1,1,2,3,3,2,4];
+const HIDDEN=[9,5,0,1,4,2,3,5,6,7,4,8]; // main hidden stem per branch
+const NAT_BR={year:4,month:11,day:9,hour:1};
+const NAT_W={year:1,month:0.5,day:1.5,hour:0.5};
+const NATAL_PILLARS={year:[6,4],month:[3,11],day:[3,9],hour:[7,1]};
+const DM=3;
+const SAN_HE=[[8,0,4],[11,3,7],[2,6,10],[5,9,1]];
+const XING=[[2,5,8],[1,10,7],[0,3]];
+const HAI=new Set(['0-7','1-6','2-5','3-4','8-11','9-10']);
+const PO=new Set(['0-9','1-4','2-11','3-6','5-8','7-10']);
+const key=(a,b)=>Math.min(a,b)+'-'+Math.max(a,b);
+function relations(a,b){const r=[];
+ if(a===b){r.push([[4,6,9,11].includes(a)?'self-punishment':'same',[4,6,9,11].includes(a)?-0.5:0.5]);}
+ else{
+  if((a+b)%12===1)r.push(['six harmony',1.5]);
+  if(SAN_HE.some(g=>g.includes(a)&&g.includes(b)))r.push(['three harmony',1]);
+  if(mod(a-b,12)===6)r.push(['clash',-2]);
+  if(HAI.has(key(a,b)))r.push(['harm',-1]);
+  if(XING.some(g=>g.includes(a)&&g.includes(b)))r.push(['punishment',-1]);
+  if(PO.has(key(a,b)))r.push(['break',-0.5]);}
+ return r;}
+function branchScore(br){const lines=[];let tot=0;
+ for(const k of ['year','month','day','hour']){const rs=relations(br,NAT_BR[k]);
+  for(const [name,v] of rs){tot+=v*NAT_W[k];lines.push({pos:k,name,v});}}
+ return {score:tot,lines};}
+const TG=[ // key, zh, name, score, meaning (for a Ding Fire day master)
+['bijian','比肩','Friend',0.5,'Peers and allies; steady support, but also competition for the same ground.'],
+['jiecai','劫财','Rob Wealth',-0.5,'Rivals and impulsive spending; guard your money and share risk carefully.'],
+['shishen','食神','Eating God',0.5,'Ease, creativity and enjoyment; a good day to express and produce.'],
+['shangguan','伤官','Hurting Officer',0,'Talent and boldness, but a sharp tongue; brilliant, rebellious, authority-testing.'],
+['piancai','偏财','Indirect Wealth',0.5,'Opportunistic money, networking and side income.'],
+['zhengcai','正财','Direct Wealth',1,'Steady, practical gains; salary, savings, reliable results.'],
+['qisha','七杀','Seven Killings',-1,'Pressure and challenge; competitiveness and tests of discipline.'],
+['zhengguan','正官','Direct Officer',0.5,'Recognition, rules, reputation; a good day to be seen as reliable.'],
+['pianyin','偏印','Indirect Resource',0.5,'Unconventional learning, intuition, solitude.'],
+['zhengyin','正印','Direct Resource',1,'Support, mentors, education and comfort; you are well backed.']];
+function tenGod(stem){const de=STEM_E[DM],dp=DM%2,oe=STEM_E[stem],op=stem%2,same=dp===op;let i;
+ if(oe===de)i=same?0:1;else if(oe===mod(de+1,5))i=same?2:3;else if(oe===mod(de+2,5))i=same?4:5;else if(oe===mod(de+3,5))i=same?6:7;else i=same?8:9;
+ return {i,zh:TG[i][1],name:TG[i][2],score:TG[i][3],text:TG[i][4]};}
+const OFFICER=[
+['建','Jian','Establish',0.25,'Good for starting routines, interviews and travel.','Groundbreaking, major repairs.'],
+['除','Chu','Remove',0.25,'Clear clutter, detox, settle old matters, medical care.','Launching big new things.'],
+['满','Man','Full',0,'Celebrate, gather, collect.','Starting something new; overindulgence.'],
+['平','Ping','Balance',0.25,'Routine work, repairs, smoothing relationships.','Risky bets.'],
+['定','Ding','Settle',0.5,'Contracts, agreements, commitments, settling in.','Lawsuits, long trips.'],
+['执','Zhi','Hold',0.25,'Begin projects, plant, sign, build.','Moving house, travel.'],
+['破','Po','Destruction',-1,'Demolish, end, break something down.','Launches, signings, big events; a poor day to start anything.'],
+['危','Wei','Danger',-0.5,'Careful, low-key work.','Risk, heights, high-stakes decisions.'],
+['成','Cheng','Success',1,'Launches, openings, deals, weddings; things come together.','Lawsuits.'],
+['收','Shou','Receive',0.5,'Collect payments, harvest results, wrap up, buy.','Starting a major trip.'],
+['开','Kai','Open',1,'New ventures, moving, meetings, opening doors.','Burying things, closing deals.'],
+['闭','Bi','Close',-0.25,'Rest, seal, finish; keep things quiet.','Openings, starting treatment, big launches.']];
+const BR_DAY={
+0:'Rat day: quick wit and opportunism; harmonizes with your Dragon.',1:'Ox day: steady, patient work.',2:'Tiger day: bold moves and travel.',3:'Rabbit day: soft diplomacy.',
+4:'Dragon day: your own animal; ambitious and powerful.',5:'Snake day: strategy and private planning.',6:'Horse day: speed, visibility, energy.',7:'Goat day: arts, gentleness, family.',
+8:'Monkey day: clever problem solving; harmonizes with your Dragon.',9:'Rooster day: precision, presentation, order.',10:'Dog day: loyalty, honesty, and friction with Dragon.',11:'Pig day: enjoyment, generosity, rest.'};
+function dayPillar(y,m,d){const j=jdn(y,m,d);return {s:mod(j-1,10),b:mod(j+1,12)};}
+function monthPillar(y,m,d){const lam=sunLon(noonJD(y,m,d));
+ let by=y;if(m<=2&&lam>=270&&lam<315)by=y-1;
+ const m0=Math.floor(mod(lam-315,360)/30);const ys=mod(by-4,10);const st=(mod(ys,5)*2+2)%10;
+ return {s:(st+m0)%10,b:(2+m0)%12,by,m0};}
+function yearPillar(y){return {s:mod(y-4,10),b:mod(y-4,12)};}
+const pillarStr=p=>STEM[p.s]+BR[p.b];
+const pillarName=p=>STEM_P[p.s]+' '+BR_P[p.b]+' ('+ELEM[STEM_E[p.s]]+' '+ANIMAL[p.b]+')';
+function chinaDay(y,m,d){
+ const p=dayPillar(y,m,d),mp=monthPillar(y,m,d);
+ const bs=branchScore(p.b);
+ const tg=tenGod(p.s);
+ let stem=tg.score*0.5,note='';
+ if(mod(p.s-DM,10)===5||mod(DM-p.s,10)===5){ // Ding-Ren combine (stem+5)
+  if(p.s===8){stem+=0.5;note='Ren combines with your Ding Day Master (a harmonious stem pairing). ';}}
+ if(p.s===9){stem-=0.5;note='Gui clashes with your Ding Day Master. ';}
+ const oi=mod(p.b-mp.b,12),off=OFFICER[oi];
+ const sc=clampS(bs.score+stem+off[3]);
+ const POS={year:'Year (Dragon)',month:'Month (Pig)',day:'Day seat (Rooster)',hour:'Hour (Ox)'};
+ const relLines=bs.lines.map(l=>(l.v>0?'+ ':'− ')+ANIMAL[p.b]+' day: '+l.name+' with your '+POS[l.pos]);
+ return {score:sc,p,officer:off,tg,head:STEM_P[p.s]+' '+BR_P[p.b]+' day · '+off[2]+' day ('+off[0]+')',
+  lines:[STEM[p.s]+BR[p.b]+': '+BR_DAY[p.b],
+   'Day officer '+off[0]+' '+off[2]+': '+off[4],
+   'Stem '+STEM[p.s]+' is '+tg.zh+' '+tg.name+' to your Ding Day Master. '+note+tg.text].concat(relLines.length?relLines:['No special branch relationship with your chart.']),
+  doIt:off[4],avoid:off[5]};}
+function chinaYear(y){const p=yearPillar(y);const bs=branchScore(p.b);const tg=tenGod(p.s);
+ const sc=clampS(bs.score+tg.score*0.5);
+ const POS={year:'year',month:'month',day:'day seat',hour:'hour'};
+ const notes=[];
+ if(p.b===4)notes.push('Dragon year: your own animal (Ben Ming Nian). Tradition says to stay humble, avoid big gambles, and wear red.');
+ bs.lines.forEach(l=>notes.push(ANIMAL[p.b]+' year has a '+l.name+' with your '+POS[l.pos]+' branch.'));
+ return {score:sc,p,tg,notes};}
+function luckAt(y,m,d,gender){
+ const base=23; // 丁亥 index in 60-cycle
+ const startY=gender==='female'?2010:2001,sm=gender==='female'?2:8,sd=gender==='female'?25:15;
+ const k=ymd(y,m,d);const out=[];
+ for(let i=0;i<9;i++){const idx=mod(base+(gender==='female'?-(i+1):(i+1)),60);const s=idx%10,b=idx%12;
+  out.push({i,s,b,startY:startY+10*i,sm,sd,from:ymd(startY+10*i,sm,sd),to:ymd(startY+10*i+10,sm,sd)});}
+ const cur=out.find(p=>k>=p.from&&k<p.to)||null;
+ return {list:out,cur};}
+function luckScore(p){const tg=tenGod(p.s),tb=tenGod(HIDDEN[p.b]);const bs=branchScore(p.b);
+ return {score:clampS(tg.score*0.6+tb.score*0.4+bs.score*0.35),tg,tb,bs};}
+
+/* ---------- Chaldean ---------- */
+const WEEK_PLANET=['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn'];
+const FR={Sun:{Moon:1,Mars:1,Jupiter:1,Venus:-1,Saturn:-1},Moon:{Sun:1,Mercury:1},Mars:{Sun:1,Moon:1,Jupiter:1,Mercury:-1},Mercury:{Sun:1,Venus:1,Moon:-1},
+ Jupiter:{Sun:1,Moon:1,Mars:1,Mercury:-1,Venus:-1},Venus:{Mercury:1,Saturn:1,Sun:-1,Moon:-1},Saturn:{Mercury:1,Venus:1,Sun:-1,Moon:-1,Mars:-1}};
+const PLANET_DAY={
+Sun:['Sunday: vitality, recognition, leadership.','Lead, be seen, rest in the sun.'],
+Moon:['Monday: emotions, home, routines.','Nurture, plan, tune into feelings.'],
+Mars:['Tuesday: energy, courage, conflict.','Train, tackle hard tasks, act.'],
+Mercury:['Wednesday: communication, trade, learning; your birth-number planet.','Write, negotiate, study, sell.'],
+Jupiter:['Thursday: growth, luck, teaching, law.','Expand, ask for more, teach, travel.'],
+Venus:['Friday: love, beauty, money, harmony.','Date, create, shop wisely, socialize.'],
+Saturn:['Saturday: discipline, structure, endings.','Do the long, serious work.']};
+function chaldeanDay(y,m,d,nameCh){
+ const wd=dow(y,m,d),pl=WEEK_PLANET[wd];
+ const natal=[['birth number 5','Mercury',1],['destiny 10/1','Sun',1],['name number '+nameCh,CH_PLANET[nameCh],0.75]];
+ let tot=0;const lines=[];
+ for(const [lab,np,w] of natal){const r=np===pl?2:(FR[np]&&FR[np][pl])||0;tot+=r*w;
+  lines.push((r>0?'+ ':r<0?'− ':'· ')+pl+' day vs your '+lab+' ('+np+'): '+(r===2?'same planet, resonant':r>0?'friendly':r<0?'tense':'neutral'));}
+ return {score:clampS(tot*0.8),planet:pl,head:pl+' day',lines:[PLANET_DAY[pl][0]].concat(lines),doIt:PLANET_DAY[pl][1],avoid:'Fighting the planet\'s grain: '+(tot<0?'keep important asks light today.':'no special caution.')};}
+
+/* ---------- Western day ---------- */
+function phaseName(el){const e=mod(el,360);
+ if(e<22.5||e>=337.5)return['New Moon',0];if(e<67.5)return['Waxing Crescent',1];if(e<112.5)return['First Quarter',2];if(e<157.5)return['Waxing Gibbous',3];
+ if(e<202.5)return['Full Moon',4];if(e<247.5)return['Waning Gibbous',5];if(e<292.5)return['Last Quarter',6];return['Waning Crescent',7];}
+function westDay(y,m,d){
+ const jd=noonJD(y,m,d);const ml=moonLon(jd),sl=sunLon(jd);
+ const ms=Math.floor(ml/30),ss=Math.floor(sl/30);
+ const ms0=Math.floor(moonLon(noonJD(y,m,d)-0.5)/30),ms1=Math.floor(moonLon(noonJD(y,m,d)+0.5)/30);
+ const dSun=mod(ms-8,12),dMoon=mod(ms-11,12),dSeason=mod(ss-8,12);
+ const el=mod(ml-sl,360),[ph,pi]=phaseName(el);
+ const rx=mercRx(y,m,d);
+ let raw=ASP_SUN[dSun]+0.5*ASP_SUN[dMoon]+0.25*ASP_SUN[dSeason];
+ let ex=[];
+ if(pi===0){raw+=0.5;ex.push('New Moon: a clean slate for intentions.');}
+ if(pi===4){ex.push('Full Moon: emotions and results peak; things come to light.');}
+ if(rx){raw-=0.75;ex.push('Mercury is retrograde: double-check messages, contracts and travel plans (it sits in your 3rd house of communication).');}
+ const sc=clampS(raw*0.6);
+ const ing=(ms0!==ms1)?' The Moon changes sign during the day (into '+SIGNS[ms1]+').':'';
+ const lines=['Moon in '+SIGNS[ms]+' is '+ASP_NAME[dSun]+' your Sun (Sagittarius).'+ing,
+  'Moon in '+SIGNS[ms]+' is '+ASP_NAME[dMoon]+' your Moon (Pisces).',
+  'Sun in '+SIGNS[ss]+' (season): '+ASP_NAME[dSeason]+' your Sun.',
+  'Phase: '+ph+'.'].concat(ex);
+ return {score:sc,ms,ss,ph,pi,rx,sl,ml,head:'Moon in '+SIGNS[ms]+' · '+ph+(rx?' · Mercury Rx':''),lines,doIt:MOON_TIP[ms][0],avoid:MOON_TIP[ms][1]};}
+
+/* ---------- Numerology day ---------- */
+function numDay(y,m,d){
+ const py=personalYear(y),pm=personalMonth(y,m),pd=personalDay(y,m,d);
+ const t=NUM_DAY[pd]||NUM_DAY[rd(pd,false)];
+ const sc=clampS(NUM_EASE[pd]!==undefined?NUM_EASE[pd]:0);
+ const uni=rd(rd(y,false)+rd(m,false)+rd(d,false));
+ return {score:sc,py,pm,pd,uni,head:'Personal Day '+pd+' (Year '+py+' · Month '+pm+')',
+  lines:[t[0],'Personal Year '+py+': '+NUM_YEAR[py],'Universal Day '+uni+' sets the general mood of the date.'],doIt:t[1],avoid:t[2]};}
+
+/* ---------- Combine ---------- */
+const SYS=['matrix','numerology','western','chinese','chaldean'];
+const TH={cMax:1.5,mid:0.3,cAvg:0.55,ex:1.05,good:0.5,mixLo:0.05};
+function rate(subs){const v=SYS.map(k=>subs[k]);const avg=v.reduce((a,b)=>a+b,0)/5;const mx=Math.max(...v),mn=Math.min(...v);
+ let label;
+ if(mx>=TH.cMax&&mn<=-TH.cMax&&Math.abs(avg-TH.mid)<TH.cAvg)label='Conflicted';
+ else if(avg>=TH.ex)label='Excellent';else if(avg>=TH.good)label='Good';else if(avg>TH.mixLo)label='Mixed';else label='Challenging';
+ return {avg,label};}
+function dayInfo(y,m,d,opts){
+ opts=opts||{};const nm=opts.nameCh||2;const age=ageAt(y,m,d);
+ const mx=matrixDay(y,m,d,age),nu=numDay(y,m,d),we=westDay(y,m,d),ch=chinaDay(y,m,d),cd=chaldeanDay(y,m,d,nm);
+ const subs={matrix:mx.score,numerology:nu.score,western:we.score,chinese:ch.score,chaldean:cd.score};
+ const r=rate(subs);
+ return {y,m,d,dow:dow(y,m,d),age,subs,detail:{matrix:mx,numerology:nu,western:we,chinese:ch,chaldean:cd},avg:r.avg,label:r.label};}
+function lite(y,m,d,nm){ // cheaper version for calendars
+ const i=dayInfo(y,m,d,{nameCh:nm});return i;}
+
+/* ---------- Western transits ---------- */
+const PLT={Jupiter:['expansion, luck and opportunity',{conj:2,sq:0.5,opp:0.5}],Saturn:['structure, responsibility and tests',{conj:-1,sq:-1.5,opp:-1.5}],
+ Uranus:['sudden change and a push for freedom',{conj:-1,sq:-1,opp:-1}],Neptune:['dreams, confusion and spiritual opening',{conj:-1,sq:-1,opp:-1}],Pluto:['deep transformation and power shifts',{conj:-1,sq:-1,opp:-1}]};
+const TGT={Sun:'your identity and vitality',Moon:'your emotions, home and needs',Asc:'your body, image and how you meet the world',MC:'your career and public standing',
+ Jupiter:'your luck and beliefs',Saturn:'your discipline and limits',Uranus:'your independence',Neptune:'your ideals'};
+const ASPW={conj:'conjunct',sq:'squares',opp:'opposes'};const AK=a=>a===0?'conj':a===90?'sq':'opp';
+function evInfo(e){const [p,t,a,ds]=e;const first=ds[0],last=ds[ds.length-1];
+ const age=ageAt(Math.floor(first/10000),Math.floor(first/100)%100,first%100);
+ let title=p+' '+ASPW[AK(a)]+' natal '+(t==='Asc'?'Ascendant':t==='MC'?'Midheaven':t);
+ if(p===t&&a===0)title=p==='Saturn'?'Saturn return':p==='Jupiter'?'Jupiter return':p+' return';
+ const text=({conj:'A new chapter around ',sq:'Pressure to adjust around ',opp:'Others mirror back '})[AK(a)]+TGT[t]+'. '+p+' brings '+PLT[p][0]+'.';
+ return {p,t,a,ds,first,last,age,title,text,score:PLT[p][1][a==0?'conj':a==90?'sq':'opp']*(t==='Sun'||t==='Moon'||t==='Asc'||t==='MC'||p===t?1:0.6)};}
+const EVENTS=DATA.ev.map(evInfo);
+function eventsInYear(y){return EVENTS.filter(e=>e.ds.some(d=>Math.floor(d/10000)===y));}
+function eventsInMonth(y,m){return EVENTS.filter(e=>e.ds.some(d=>Math.floor(d/10000)===y&&Math.floor(d/100)%100===m));}
+
+/* ---------- Year info ---------- */
+function yearInfo(y,nm,gender){
+ const age=ageAt(y,7,1);const born=age>=-0.5;
+ const py=personalYear(y);const numS=clampS(NUM_EASE[py]);
+ const cy=chinaYear(y);
+ let mxS=0,periods=[];
+ if(ageAt(y,12,31)>=0){const a0=Math.max(0,ageAt(y,1,1)),a1=ageAt(y,12,31);for(let i=Math.floor(a0/2.5);i<=Math.floor(a1/2.5);i++){periods.push({arc:WHEEL[i%32],start:i*2.5,end:i*2.5+2.5});}
+  mxS=clampS(periods.reduce((t,p)=>t+ARC_EASE[p.arc],0)/periods.length*1.5);}
+ const evs=ageAt(y,12,31)>=0?eventsInYear(y):[];
+ const wS=clampS(evs.reduce((t,e)=>t+e.score,0));
+ const lk=ageAt(y,7,1)>=0?luckAt(y,7,1,gender).cur:null;
+ const lS=lk?luckScore(lk).score:0;
+ const subs=[cy.score,numS];if(born){subs.push(mxS,wS,lS);}
+ const avg=subs.reduce((a,b)=>a+b,0)/subs.length;
+ let label=avg>=0.8?'Excellent':avg>=0.35?'Good':avg>0?'Mixed':'Challenging';
+ const mn=Math.min(...subs),mxx=Math.max(...subs);
+ if(mxx>=1.5&&mn<=-1.5&&Math.abs(avg-0.25)<0.4)label='Conflicted';
+ return {y,age,born,py,numS,cy,mxS,periods,evs,wS,lk,lS,avg,label,subs:{chinese:cy.score,numerology:numS,matrix:born?mxS:null,western:born?wS:null,luck:born?lS:null}};}
+
+/* ---------- Planetary hours ---------- */
+const CHALDEAN_ORDER=['Saturn','Jupiter','Mars','Sun','Venus','Mercury','Moon'];
+function planetaryHours(y,m,d){
+ const t0=sunTimes(y,m,d),n=addDays({y,m,d},1),t1=sunTimes(n.y,n.m,n.d);
+ const day=(t0.set-t0.rise)/12,night=(t1.rise-t0.set)/12;
+ let idx=CHALDEAN_ORDER.indexOf(WEEK_PLANET[dow(y,m,d)]);const out=[];
+ for(let i=0;i<24;i++){const start=i<12?new Date(+t0.rise+i*day):new Date(+t0.set+(i-12)*night);
+  const end=i<12?new Date(+t0.rise+(i+1)*day):new Date(+t0.set+(i-11)*night);
+  out.push({planet:CHALDEAN_ORDER[(idx+i)%7],start,end,night:i>=12});}
+ return {hours:out,rise:t0.rise,set:t0.set};}
+
+/* ---------- Aspects in natal chart ---------- */
+function natalAspects(){
+ const names=Object.keys(NATAL).filter(k=>k!=='N.Node');const out=[];
+ const A=[[0,'conjunct',8],[60,'sextile',4],[90,'square',6],[120,'trine',6],[180,'opposite',7]];
+ for(let i=0;i<names.length;i++)for(let j=i+1;j<names.length;j++){
+  const a=names[i],b=names[j];if((a==='Asc'||a==='MC')&&(b==='Asc'||b==='MC'))continue;
+  const diff=Math.abs(mod(NATAL[a]-NATAL[b]+180,360)-180);
+  for(const [ang,nm,orb] of A){const o=Math.abs(diff-ang);const lim=(a==='Sun'||a==='Moon'||b==='Sun'||b==='Moon')?orb:orb-2;if(o<=lim){out.push({a,b,name:nm,orb:o});}}}
+ return out.sort((x,y)=>x.orb-y.orb);}
+
+const API={BIRTH,mod,clamp,jdn,addDays,dow,dim,ymd,SIGNS,GLYPH,ASP_NAME,NATAL,NATAL_RX,rd,nameNums,lifePath,personalYear,personalMonth,personalDay,NUM_DAY,NUM_YEAR,LP_TEXT,NAME_TEXT,NUM_EASE,
+ MX,MAIN,MAIN_KEY,WHEEL,ARC,ARC_EASE,matrixAt,ageAt,r22,STEM,STEM_P,BR,BR_P,ANIMAL,ELEM,STEM_E,BR_E,HIDDEN,NATAL_PILLARS,TG,tenGod,OFFICER,dayPillar,monthPillar,yearPillar,pillarStr,pillarName,
+ chinaYear,luckAt,luckScore,branchScore,relations,CH_PLANET,CH_VAL,WEEK_PLANET,PLANET_DAY,dayInfo,yearInfo,rate,SYS,planetaryHours,EVENTS,eventsInYear,eventsInMonth,natalAspects,sunLon,moonLon,noonJD,mercRx,DATA,phaseName,MOON_TIP};
+if(typeof module!=='undefined')module.exports=API;else root.ENG=API;
+})(typeof window!=='undefined'?window:globalThis);
+
+</script>
+<script>
+(function(){
+const E=window.ENG;
+const MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const DWL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const LBL={Excellent:'ex',Good:'good',Mixed:'mix',Challenging:'chal',Conflicted:'conf'};
+const LBL_TEXT={Excellent:'Your systems line up. Good day for what matters most.',Good:'More support than resistance.',Mixed:'Neutral. An ordinary day; the details decide it.',Challenging:'More friction than flow. Keep plans simple.',Conflicted:'Strong signals pull in opposite directions. Pick your battles.'};
+const SYSN={matrix:'Matrix of Destiny',numerology:'Numerology',western:'Western astrology',chinese:'Chinese astrology',chaldean:'Chaldean numbers'};
+const PL_TEXT={Sun:'Leadership, vitality, recognition. You shine when you are visible.',Moon:'Intuition, feelings, public mood and changeability.',Jupiter:'Growth, luck, teaching and optimism.',Uranus:'Originality and sudden change.',Mercury:'Communication, trade, quick thinking, learning; your birth-day planet.',Venus:'Love, beauty, money and harmony.',Neptune:'Imagination, mysticism and illusion.',Saturn:'Discipline, structure and long-term mastery.',Mars:'Drive, courage and competition.'};
+const nowD=new Date();
+const TODAY={y:nowD.getFullYear(),m:nowD.getMonth()+1,d:nowD.getDate()};
+const S={tab:'today',date:{...TODAY},cal:{y:TODAY.y,m:TODAY.m},yr:null,yrMode:'around',name:'Nathaniel Jadiah Washington',gender:'male',pt:'E',chat:[],busy:false,draft:'',radar:'day'};
+const cache=new Map(),ycache=new Map();
+const nameN=()=>E.nameNums(S.name);
+function info(y,m,d){const k=y+'-'+m+'-'+d+'-'+nameN().chNumber;let v=cache.get(k);if(!v){v=E.dayInfo(y,m,d,{nameCh:nameN().chNumber});cache.set(k,v);}return v;}
+function yinfo(y){const k=y+S.gender;let v=ycache.get(k);if(!v){v=E.yearInfo(y,nameN().chNumber,S.gender);ycache.set(k,v);}return v;}
+const sgn=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2).replace(/\.?0+$/,'');
+const bar=v=>{const w=Math.min(100,Math.abs(v)/2*50);return '<div class="bar" role="img" aria-label="score '+v+' of 2"><i class="'+(v>=0?'p':'n')+'" style="width:'+w+'%"></i></div>';};
+const chip=l=>'<span class="chip bg-'+LBL[l]+'">'+l+'</span>';
+const fdate=(o,long)=>(long?DWL:DW)[E.dow(o.y,o.m,o.d)]+', '+MO[o.m-1].slice(0,long?9:3)+' '+o.d+', '+o.y;
+const same=(a,b)=>a.y===b.y&&a.m===b.m&&a.d===b.d;
+const tf=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const ageTxt=a=>a<0?'before birth':'age '+Math.floor(a);
+
+/* ---------- TODAY ---------- */
+function viewToday(){
+ const {y,m,d}=S.date;const i=info(y,m,d),D=i.detail;
+ let best='matrix',worst='matrix';E.SYS.forEach(k=>{if(i.subs[k]>i.subs[best])best=k;if(i.subs[k]<i.subs[worst])worst=k;});
+ const lean=i.subs[best]>0&&D[best].doIt?D[best].doIt:'Keep it simple. Nothing is pulling hard.';
+ const watch=i.subs[worst]<0&&D[worst].avoid?D[worst].avoid:'No major cautions.';
+ const start=E.addDays(S.date,-i.dow);let wk='';
+ for(let k=0;k<7;k++){const o=E.addDays(start,k),w=info(o.y,o.m,o.d);wk+='<button class="bg-'+LBL[w.label]+'" data-act="day" data-y="'+o.y+'" data-m="'+o.m+'" data-d="'+o.d+'" '+(same(o,S.date)?'aria-current="true"':'')+' aria-label="'+fdate(o)+' '+w.label+'">'+DW[k]+'<b>'+o.d+'</b></button>';}
+ const wi=[0,1,2,3,4,5,6].map(k=>{const o=E.addDays(start,k);return {o,i:info(o.y,o.m,o.d)};});
+ const wb=wi.reduce((a,b)=>b.i.avg>a.i.avg?b:a),ww=wi.reduce((a,b)=>b.i.avg<a.i.avg?b:a);
+ let sys='';
+ for(const k of E.SYS){const x=D[k];
+  const body=x.none?'<p>Matrix periods begin at birth.</p>':(x.lines||[]).map(l=>'<p>'+esc(l)+'</p>').join('');
+  sys+='<details class="sys"><summary><b>'+SYSN[k]+'</b><span class="hd">'+esc(x.none?'Before your birth':x.head)+'</span><span class="bar-wrap" style="grid-column:2;grid-row:1/3">'+bar(i.subs[k])+'</span></summary><div class="body">'+body+(x.doIt?'<p><b>Lean into:</b> '+esc(x.doIt)+'</p>':'')+(x.avoid?'<p><b>Watch for:</b> '+esc(x.avoid)+'</p>':'')+'</div></details>';}
+ let hours='';
+ try{const ph=E.planetaryHours(y,m,d);const fav=['Mercury','Sun','Jupiter'];
+  hours='<details class="sys"><summary><b>Planetary hours</b><span class="hd">Sunrise '+tf.format(ph.rise)+' · sunset '+tf.format(ph.set)+' (New York)</span><span style="grid-column:2;grid-row:1/3;text-align:right;color:var(--mute)">▾</span></summary><div class="body"><p class="small mute">Chaldean order. Hours ruled by Mercury, Sun or Jupiter (your numbers and Sagittarius) are starred.</p><div class="hours">'+
+  ph.hours.map(h=>'<div class="'+(fav.includes(h.planet)?'fav':'')+'"><span>'+tf.format(h.start)+(h.night?' ☾':'')+'</span><span>'+h.planet+'</span></div>').join('')+'</div></div></details>';}catch(e){}
+ const age=i.age<0?'Before your birth':'Age '+i.age.toFixed(1);
+ return '<div class="datebar"><button class="nav" data-act="shift" data-n="-1" aria-label="Previous day">‹</button><div class="mid"><b>'+fdate(S.date,true)+'</b><span class="small mute">'+age+'</span><input type="date" value="'+S.date.y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')+'" data-act="pick" aria-label="Pick a date"></div><button class="nav" data-act="shift" data-n="1" aria-label="Next day">›</button></div>'+
+ (same(S.date,TODAY)?'':'<button class="pill" data-act="today">Back to today</button>')+
+ '<div class="hero bg-'+LBL[i.label]+'"><p class="word c-'+LBL[i.label]+'">'+i.label+'</p><p class="sub">'+LBL_TEXT[i.label]+'</p><dl class="lw"><dt>Lean into</dt><dd>'+esc(lean)+'</dd><dt>Watch for</dt><dd>'+esc(watch)+'</dd></dl></div>'+
+ '<div class="week">'+wk+'</div><p class="small mute wkn">This week: best '+DW[wb.i.dow]+' '+wb.o.d+' ('+wb.i.label+'), toughest '+DW[ww.i.dow]+' '+ww.o.d+' ('+ww.i.label+').</p>'+
+ radarSheet()+'<h2>Five systems</h2><p class="small mute" style="margin-top:-4px">Tap a row for the reasoning. Bars run from −2 (friction) to +2 (flow).</p>'+'<div class="card">'+sys+hours+'</div>';}
+
+
+/* ---------- FOCUS RADAR ---------- */
+const AREAS=['Launch','Money','Career','Love & Home','Create','Mind','Body','Rest'];
+const AREA_TIP=['Start, pitch, decide, move first.','Budget, negotiate, invoice, invest with care.','Plan, lead, deliver visible work.','Show up for people and tend your space.','Make something and let it be seen.','Write, study, talk it through.','Train, reset routines, eat well.','Recover, reflect, pray, unplug.'];
+const ai=(...p)=>{const a=[0,0,0,0,0,0,0,0];for(let k=0;k<p.length;k+=2)a[p[k]]=p[k+1];return a;};
+// area indices: 0 Launch 1 Money 2 Career 3 Love 4 Create 5 Mind 6 Body 7 Rest
+const A_NUM={1:ai(0,2,2,1),2:ai(3,2,5,1,7,1),3:ai(4,2,5,1,3,1),4:ai(2,2,1,1,6,1),5:ai(0,2,5,1,6,1),6:ai(3,2,6,1,7,1),7:ai(7,2,5,1),8:ai(1,2,2,2),9:ai(7,2,3,1),11:ai(7,1,4,1,5,1),22:ai(2,2,0,1),33:ai(3,2,7,1)};
+const A_MOON=[ai(0,2,6,1),ai(1,2,6,1,4,1),ai(5,2,4,1),ai(3,2,7,1),ai(4,2,2,1),ai(6,2,2,1,5,1),ai(3,2,4,1),ai(1,1,3,1,5,1),ai(5,2,0,1),ai(2,2,1,1),ai(5,1,4,1,2,1),ai(7,2,4,1)];
+const A_OFF=[ai(0,1),ai(6,2,7,1),ai(3,1),ai(2,1,7,1),ai(2,1,3,1,1,1),ai(0,2),ai(7,2),ai(7,1),ai(0,2,2,1),ai(1,2),ai(0,2,2,1),ai(7,2)];
+const A_ARC=[null,ai(0,2,5,1),ai(7,1,5,2),ai(4,2,3,1),ai(2,2),ai(5,2,2,1),ai(3,2),ai(0,2,2,1),ai(2,1,1,1,5,1),ai(7,2,5,1),ai(1,1,0,1),ai(6,2),ai(7,2),ai(7,1,6,1),ai(6,2,7,1),ai(1,2),ai(7,1),ai(4,1,7,1,3,1),ai(7,2,4,1),ai(4,1,3,1,2,1),ai(5,1,3,1),ai(2,1,3,1,4,1),ai(0,2,4,1)];
+const A_PLAN={Sun:ai(2,2,4,1),Moon:ai(3,1,7,2),Mars:ai(6,2,0,2),Mercury:ai(5,2,1,1),Jupiter:ai(1,2,5,1),Venus:ai(3,2,4,2),Saturn:ai(2,2,6,1)};
+const A_TG=[ai(2,1,3,1),ai(1,1),ai(4,2,6,1),ai(4,2,5,1),ai(1,2,0,1),ai(1,2,3,1),ai(2,2,6,1),ai(2,2),ai(5,2,7,1),ai(5,1,7,1,3,1)];
+const A_PLT={Jupiter:ai(1,2,0,1),Saturn:ai(2,2,6,1),Uranus:ai(0,1,4,1,5,1),Neptune:ai(7,1,4,1),Pluto:ai(2,1,7,1)};
+const addv=(t,a,w)=>{for(let k=0;k<8;k++)t[k]+=a[k]*w;};
+function dayAreas(i){const D=i.detail,t=[0,0,0,0,0,0,0,0],S_=i.subs,w=x=>1+0.25*x;
+ addv(t,A_NUM[D.numerology.pd]||A_NUM[E.rd(D.numerology.pd,false)],w(S_.numerology));
+ addv(t,A_MOON[D.western.ms],w(S_.western));
+ const oi=E.OFFICER.findIndex(o=>o[1]===D.chinese.officer[1]);addv(t,A_OFF[oi],w(S_.chinese));
+ if(D.matrix.dayArc)addv(t,A_ARC[D.matrix.dayArc],w(S_.matrix));
+ addv(t,A_PLAN[D.chaldean.planet],w(S_.chaldean));return t;}
+function yearAreas(y){const r=yinfo(y),t=[0,0,0,0,0,0,0,0];
+ const py=r.py,nA=A_NUM[py]||A_NUM[E.rd(py,false)];addv(t,nA,2);
+ addv(t,A_TG[r.cy.tg.i],2);
+ r.periods.forEach(p=>addv(t,A_ARC[p.arc],2/r.periods.length));
+ if(r.lk){const sc=E.luckScore(r.lk);addv(t,A_TG[sc.tg.i],1.5);addv(t,A_TG[sc.tb.i],1);}
+ r.evs.forEach(e=>addv(t,A_PLT[e.p],1));return t;}
+function periodAreas(kind){const {y,m,d}=S.date;let days=[];
+ if(kind==='day')return {t:dayAreas(info(y,m,d)),title:fdate(S.date,true),sub:'Today\u2019s blend of all five systems'};
+ if(kind==='week'){const st=E.addDays(S.date,-E.dow(y,m,d));for(let k=0;k<7;k++)days.push(E.addDays(st,k));const en=days[6];
+  const t=[0,0,0,0,0,0,0,0];days.forEach(o=>addv(t,dayAreas(info(o.y,o.m,o.d)),1/7));
+  return {t,title:'Week of '+MO[st.m-1].slice(0,3)+' '+st.d+' to '+MO[en.m-1].slice(0,3)+' '+en.d,sub:'Average of the seven daily readings'};}
+ if(kind==='month'){const n=E.dim(y,m),t=[0,0,0,0,0,0,0,0];for(let k=1;k<=n;k++)addv(t,dayAreas(info(y,m,k)),1/n);
+  const pm=E.personalMonth(y,m);addv(t,A_NUM[pm]||A_NUM[E.rd(pm,false)],0.8);
+  return {t,title:MO[m-1]+' '+y,sub:'Daily readings plus Personal Month '+pm};}
+ const py=E.personalYear(y);return {t:yearAreas(y),title:String(y),sub:'Personal Year '+py+', Chinese year, Matrix period, luck pillar and transits'};}
+function radarSvg(t){
+ const mn=Math.min(...t),mx=Math.max(...t),v=t.map(x=>3+7*(x-mn)/((mx-mn)||1));
+ const cx=170,cy=160,R=96,n=8,pt=(k,r)=>{const a=-Math.PI/2+k*2*Math.PI/n;return [cx+r*Math.cos(a),cy+r*Math.sin(a)];};
+ let g='';[.25,.5,.75,1].forEach(f=>g+='<polygon points="'+AREAS.map((_,k)=>pt(k,R*f).join(',')).join(' ')+'" style="fill:none;stroke:var(--line);stroke-width:1"/>');
+ AREAS.forEach((_,k)=>{const p=pt(k,R);g+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" style="stroke:var(--line);stroke-width:1"/>';});
+ const poly=v.map((x,k)=>pt(k,R*x/10).join(',')).join(' ');
+ const order=[...v.keys()].sort((a,b)=>v[b]-v[a]),top=order.slice(0,2);
+ let dots='',lab='';
+ v.forEach((x,k)=>{const p=pt(k,R*x/10),isT=top.includes(k);dots+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(isT?5:3)+'" style="fill:'+(isT?'var(--ex)':'var(--ink)')+';stroke:var(--bg);stroke-width:1.5"/>';
+  const q=pt(k,R+20),anc=q[0]<cx-4?'end':q[0]>cx+4?'start':'middle';
+  lab+='<text x="'+q[0]+'" y="'+(q[1]+4)+'" text-anchor="'+anc+'" style="font:'+(isT?'700':'500')+' 12px var(--sans);fill:var(--ink)">'+AREAS[k]+'</text>';});
+ return {svg:'<svg viewBox="0 0 340 320" class="radar" role="img" aria-label="Focus radar: strongest areas '+AREAS[order[0]]+' and '+AREAS[order[1]]+'">'+g+'<polygon points="'+poly+'" style="fill:color-mix(in srgb,var(--ink) 16%,transparent);stroke:var(--ink);stroke-width:2;stroke-linejoin:round"/>'+dots+lab+'</svg>',order};}
+function radarSheet(){
+ const kinds=[['day','Today'],['week','Week'],['month','Month'],['year','Year']];
+ const P=periodAreas(S.radar),R=radarSvg(P.t),o=R.order;
+ return '<h2>Focus radar</h2><div class="card radcard"><div class="seg" role="group" aria-label="Radar period">'+kinds.map(k=>'<button data-act="radar" data-v="'+k[0]+'" aria-pressed="'+(S.radar===k[0])+'">'+k[1]+'</button>').join('')+'</div>'+
+ '<b class="rtitle">'+P.title+'</b><p class="small mute" style="margin:2px 0 0">'+P.sub+'</p>'+R.svg+
+ '<dl class="lw" style="border:0;padding:0"><dt>Focus on</dt><dd><b>'+AREAS[o[0]]+'</b>: '+AREA_TIP[o[0]]+'<br><b>'+AREAS[o[1]]+'</b>: '+AREA_TIP[o[1]]+'</dd><dt>Ease off</dt><dd>'+AREAS[o[7]]+' and '+AREAS[o[6]]+'.</dd></dl>'+
+ '<p class="small mute" style="margin:10px 0 14px">Shape shows relative emphasis within this period, not good or bad. Gold dots mark the two strongest areas.</p></div>';}
+
+/* ---------- CALENDAR ---------- */
+function moonEvents(y,m){const n=E.dim(y,m),out={};const el=(yy,mm,dd)=>{const j=E.noonJD(yy,mm,dd);return E.mod(E.moonLon(j)-E.sunLon(j),360);};
+ let p=addPrev(y,m,1),pe=el(p.y,p.m,p.d);
+ for(let d=1;d<=n;d++){const e=el(y,m,d);
+  if(pe>270&&e<90){const dp=Math.min(pe,360-pe),dc=Math.min(e,360-e);out[dp<dc?d-1:d]='new';}
+  if(pe<180&&e>=180){out[(180-pe)<(e-180)?d-1:d]='full';}
+  pe=e;}
+ return out;}
+function addPrev(y,m,d){return E.addDays({y,m,d},-1);}
+function viewCal(){
+ const {y,m}=S.cal;const n=E.dim(y,m),first=E.dow(y,m,1);const mv=moonEvents(y,m);
+ let cells=DW.map(x=>'<div class="h">'+x+'</div>').join('');for(let k=0;k<first;k++)cells+='<button class="blank" tabindex="-1" aria-hidden="true"></button>';
+ const all=[];
+ for(let d=1;d<=n;d++){const i=info(y,m,d);all.push(i);const o={y,m,d};
+  const mark=(mv[d]==='new'?'●':mv[d]==='full'?'○':'')+(i.detail.western.rx?'℞':'');
+  cells+='<button class="bg-'+LBL[i.label]+'" data-act="day" data-y="'+y+'" data-m="'+m+'" data-d="'+d+'" '+(same(o,TODAY)?'aria-current="date"':'')+' aria-label="'+fdate(o)+' '+i.label+'">'+d+'<small>'+mark+'</small><em>'+i.detail.numerology.pd+'</em></button>';}
+ const top=[...all].filter(x=>x.label==='Excellent'||x.label==='Good').sort((a,b)=>b.avg-a.avg).slice(0,6);
+ const conf=all.filter(x=>x.label==='Conflicted'),chal=[...all].filter(x=>x.label==='Challenging').sort((a,b)=>a.avg-b.avg).slice(0,6);
+ const dl=(arr)=>arr.length?'<div class="dl">'+arr.map(x=>'<button class="bg-'+LBL[x.label]+'" data-act="day" data-y="'+y+'" data-m="'+m+'" data-d="'+x.d+'">'+DW[x.dow]+' '+x.d+'</button>').join('')+'</div>':'<p class="small mute">None this month.</p>';
+ const pm=E.personalMonth(y,m),py=E.personalYear(y),mp=E.monthPillar(y,m,15),bs=E.branchScore(mp.b);
+ const sunSign=E.SIGNS[Math.floor(E.sunLon(E.noonJD(y,m,15))/30)];
+ const rx=all.filter(x=>x.detail.western.rx),mvs=Object.keys(mv).map(d=>({d:+d,t:mv[d]})).sort((a,b)=>a.d-b.d).map(x=>(x.t==='new'?'New Moon ':'Full Moon ')+MO[m-1].slice(0,3)+' '+x.d).join(' · ');
+ const evs=E.ageAt(y,m,28)>=0?E.eventsInMonth(y,m):[];
+ const monthRel=bs.lines.length?bs.lines.map(l=>E.ANIMAL[mp.b]+' month: '+l.name+' with your '+l.pos+' branch').join('; '):'no direct clash or harmony with your chart';
+ return '<div class="datebar"><button class="nav" data-act="cshift" data-n="-1" aria-label="Previous month">‹</button><div class="mid"><b>'+MO[m-1]+' '+y+'</b><span class="small mute">Personal Month '+pm+' · Personal Year '+py+'</span></div><button class="nav" data-act="cshift" data-n="1" aria-label="Next month">›</button></div>'+
+ '<div class="cal">'+cells+'</div>'+
+ '<div class="legend">'+['Excellent','Good','Mixed','Challenging','Conflicted'].map(l=>'<span class="bg-'+LBL[l]+'">'+l+'</span>').join('')+'</div>'+
+ '<p class="small mute">Tiny number = Personal Day. ● new moon, ○ full moon, ℞ Mercury retrograde. Tap a day to open it.</p>'+
+ '<h2>Best days</h2>'+dl(top)+'<h2>Conflicted days</h2><p class="small mute">Some systems say go, others say stop.</p>'+dl(conf)+'<h2>Hardest days</h2>'+dl(chal)+
+ '<h2>This month</h2><div class="rowt"><div class="k"><b>Numerology</b></div><p>Personal Month '+pm+': '+E.NUM_YEAR[pm]+'</p></div>'+
+ '<div class="rowt"><div class="k"><b>Chinese month</b></div><p>'+E.pillarName(mp)+'. '+monthRel[0].toUpperCase()+monthRel.slice(1)+'.</p></div>'+
+ '<div class="rowt"><div class="k"><b>Western</b></div><p>Sun in '+sunSign+(sunSign==='Sagittarius'?' (your birthday season: energy and visibility are higher)':'')+'. '+(mvs||'')+(rx.length?'<br>Mercury retrograde from '+MO[m-1].slice(0,3)+' '+rx[0].d+' to '+MO[m-1].slice(0,3)+' '+rx[rx.length-1].d+'.':'')+'</p></div>'+
+ (evs.length?'<div class="rowt"><div class="k"><b>Big transits peaking</b></div>'+evs.map(e=>'<p><b>'+e.title+'.</b> '+e.text+'</p>').join('')+'</div>':'');}
+
+/* ---------- YEARS ---------- */
+function viewYears(){
+ if(S.yr!==null)return viewYear(S.yr);
+ const c=TODAY.y;let from=c-30,to=c+30;if(S.yrMode==='life'){from=2000;to=2080;}
+ let rows='';
+ for(let y=from;y<=to;y++){const r=yinfo(y);const age=y-2000;
+  const per=r.periods.length?r.periods.map(p=>E.ARC[p.arc][0].replace('The ','')).join(' → '):'';
+  const lk=r.lk?E.STEM[r.lk.s]+E.BR[r.lk.b]:'';
+  rows+='<button class="yrow bg-'+LBL[r.label]+'" data-act="year" data-y="'+y+'" '+(y===c?'aria-current="true"':'')+'><span class="y num">'+y+'</span><span class="a">'+(age<0?'before birth':'age '+age)+'</span>'+chip(r.label)+'<span class="t">Personal Year '+r.py+' · '+E.ELEM[E.STEM_E[r.cy.p.s]]+' '+E.ANIMAL[r.cy.p.b]+(per?' · '+per:'')+(r.evs.length?' · '+r.evs.length+' major transit'+(r.evs.length>1?'s':''):'')+'</span></button>';}
+ return '<h2 style="margin-top:14px">Year by year</h2><p class="small mute">Each year blends your Personal Year, the Chinese year against your chart, your Matrix age period, major Western transits and your Chinese luck pillar. Years before 2000 only show the general year energy.</p>'+
+ '<div class="seg" role="group"><button data-act="ymode" data-v="around" aria-pressed="'+(S.yrMode==='around')+'">30 years back and ahead</button><button data-act="ymode" data-v="life" aria-pressed="'+(S.yrMode==='life')+'">Birth to age 80</button></div>'+rows;}
+function viewYear(y){
+ const r=yinfo(y);const sub=(t,l,v,txt)=>'<div class="rowt"><div class="k"><b>'+t+'</b><span style="width:92px">'+(v===null?'':bar(v))+'</span></div><p>'+txt+'</p></div>';
+ const mavg=[];for(let m=1;m<=12;m++){let t=0,n=E.dim(y,m);for(let d=1;d<=n;d++)t+=info(y,m,d).avg;mavg.push(t/n);}
+ const mu=mavg.reduce((p,c)=>p+c,0)/12,sd=Math.sqrt(mavg.reduce((p,c)=>p+(c-mu)*(c-mu),0)/12)||1;
+ let ms='';for(let m=1;m<=12;m++){const z=(mavg[m-1]-mu)/sd;const l=z>=1?'Excellent':z>=0.3?'Good':z>-0.6?'Mixed':'Challenging';
+  ms+='<button class="bg-'+LBL[l]+'" data-act="month" data-y="'+y+'" data-m="'+m+'" aria-label="'+MO[m-1]+' '+l+'">'+MO[m-1].slice(0,1)+'<br><b class="num">'+E.personalMonth(y,m)+'</b></button>';}
+ const cyn=r.cy.notes.length?r.cy.notes.join(' '):'No direct clash or harmony with your four pillars.';
+ let mx='';if(r.periods.length)mx=r.periods.map(p=>'Ages '+p.start+' to '+p.end+': <b>'+p.arc+' '+E.ARC[p.arc][0]+'</b>. '+E.ARC[p.arc][1]).join('<br>');else mx='Matrix periods begin at birth.';
+ let we=r.born&&r.evs.length?r.evs.map(e=>'<b>'+e.title+'</b> ('+fmtRange(e.ds)+', age '+Math.floor(e.age)+'). '+e.text).join('<br><br>'):(r.born?'No major outer-planet hits to your Sun, Moon, Ascendant or Midheaven this year.':'Natal transits begin at birth.');
+ let lk='Luck pillars begin around age 0.7.';if(r.lk){const sc=E.luckScore(r.lk);lk='<b>'+E.STEM[r.lk.s]+E.BR[r.lk.b]+'</b> ('+r.lk.startY+' to '+(r.lk.startY+10)+'): stem is '+sc.tg.name+' to your Ding Day Master, branch carries '+sc.tb.name+'. '+sc.tg.text;}
+ return '<button class="back" data-act="yback">‹ All years</button><div class="hero bg-'+LBL[r.label]+'"><p class="word c-'+LBL[r.label]+'" style="font-size:44px">'+y+'</p><p class="sub">'+r.label+' · '+(r.age<-0.5?'before birth':'age '+Math.floor(r.age))+' · Personal Year '+r.py+' · '+E.pillarName(r.cy.p)+'</p></div>'+
+ sub('Chinese year','',r.cy.score,esc(E.STEM_P[r.cy.p.s])+' '+E.BR_P[r.cy.p.b]+': '+cyn+' Stem is '+r.cy.tg.name+' to your Day Master: '+r.cy.tg.text+' <span class="mute">(Year changes at Lichun, about Feb 4.)</span>')+
+ sub('Numerology','',r.numS,'Personal Year '+r.py+'. '+E.NUM_YEAR[r.py])+
+ sub('Matrix of Destiny','',r.born?r.mxS:null,mx)+sub('Western transits','',r.born?r.wS:null,we)+sub('Chinese luck pillar','',r.born?r.lS:null,lk)+
+ '<h2>Month by month</h2><p class="small mute">Color = how the month compares with the rest of this year (average of its daily ratings). Number = Personal Month. Tap one to open its calendar.</p><div class="mstrip">'+ms+'</div>';}
+function fmtRange(ds){const f=n=>MO[Math.floor(n/100)%100-1].slice(0,3)+' '+(n%100)+', '+Math.floor(n/10000);return ds.length>1?f(ds[0])+' to '+f(ds[ds.length-1])+', several passes':f(ds[0]);}
+
+/* ---------- BLUEPRINT ---------- */
+function mxSvg(){
+ const cx=190,cy=190,r=140,k=.7071;const P={A:[cx-r,cy],F:[cx-r*k,cy-r*k],B:[cx,cy-r],G:[cx+r*k,cy-r*k],C:[cx+r,cy],H:[cx+r*k,cy+r*k],D:[cx,cy+r],I:[cx-r*k,cy+r*k],E:[cx,cy]};
+ const ages={A:0,F:10,B:20,G:30,C:40,H:50,D:60,I:70};const ord=E.MAIN_KEY;
+ const pt=(a,b)=>P[a][0]+','+P[a][1]+' '+P[b][0]+','+P[b][1];
+ let lines='';[['A','C'],['B','D'],['F','H'],['G','I']].forEach(([a,b])=>lines+='<line x1="'+P[a][0]+'" y1="'+P[a][1]+'" x2="'+P[b][0]+'" y2="'+P[b][1]+'"/>');
+ const oct=ord.map(k=>P[k].join(',')).join(' ');
+ const age=Math.max(0,E.ageAt(TODAY.y,TODAY.m,TODAY.d));const seg=Math.floor((age%80)/10),f=((age%80)%10)/10;
+ const a=P[ord[seg]],b=P[ord[(seg+1)%8]];const me=[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
+ const node=(k)=>{const p=P[k],v=E.MX[k],sel=S.pt===k;const lab=(k==='E')?'':'<text x="'+(p[0]+(p[0]<cx?-1:p[0]>cx?1:0)*0)+'" y="'+(p[1]-24)+'" text-anchor="middle" font-size="10" fill="var(--mute)">'+(ages[k]!==undefined?ages[k]+'y':'')+'</text>';
+  return '<g class="pt" data-act="pt" data-k="'+k+'" tabindex="0" role="button" aria-label="Point '+k+' arcana '+v+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="19" fill="'+(sel?'var(--ink)':'var(--surf)')+'" stroke="var(--ink)" stroke-width="1.5"/><text x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle" font-size="15" font-weight="700" fill="'+(sel?'var(--bg)':'var(--ink)')+'">'+v+'</text>'+lab+'</g>';};
+ return '<svg class="mx" viewBox="0 0 380 380" role="group" aria-label="Matrix of Destiny diagram"><g stroke="var(--mute)" stroke-width="1" fill="none"><polygon points="'+oct+'" stroke-width="1.5" stroke="var(--ink)"/><polygon points="'+pt('A','B')+' '+pt('C','D')+'" stroke-dasharray="3 3" opacity=".6"/>'+lines+'</g><circle cx="'+me[0]+'" cy="'+me[1]+'" r="7" fill="var(--ex)" stroke="var(--bg)" stroke-width="2"/>'+ord.concat(['E']).map(node).join('')+'</svg>';}
+const PT_TXT={A:['Day: personal character','Your core character and the gifts you arrive with (left point, from your birth day).'],B:['Month: higher potential','Your inner potential and the direction your growth points toward (top point, from your birth month).'],C:['Year: life lessons','The lessons and resources shaped by family, material life and experience (right point, from your birth year).'],D:['Karmic tail','Patterns carried from the past that you are here to heal and transform (bottom point = A+B+C).'],E:['Center: comfort zone','Your essence and the point everything balances around (A+B+C+D).'],F:['Ancestral line (A+B)','Qualities inherited through one side of your family line and how they meet your talents.'],G:['Ancestral line (B+C)','Inherited patterns tied to your potential and life lessons.'],H:['Ancestral line (C+D)','Inherited karmic patterns tied to lessons and your tail.'],I:['Ancestral line (D+A)','Inherited patterns tied to your tail and your character.']};
+function viewMe(){
+ const nn=nameN(),MX=E.MX,age=E.ageAt(TODAY.y,TODAY.m,TODAY.d),cur=E.matrixAt(age);
+ const a=S.pt,pv=E.MX[a],pa=E.ARC[pv];
+ const wheel=[0,1,2,3,4,5,6,7].map(k=>{let c='';for(let j=0;j<4;j++){const idx=k*4+j,st=idx*2.5;const now=cur&&cur.idx%32===idx;c+='<div class="c'+(now?' now':'')+'"><b>'+st+'–'+(st+2.5)+'</b>'+E.WHEEL[idx]+' '+E.ARC[E.WHEEL[idx]][0].replace('The ','')+'</div>';}return c;}).join('');
+ const mxSec='<details class="acc" open><summary>Matrix of Destiny</summary>'+mxSvg()+'<div class="note" style="margin-top:0"><b>'+pv+' · '+pa[0]+'</b> ('+PT_TXT[a][0]+')<br>'+PT_TXT[a][1]+'<br><b>Light:</b> '+pa[1]+'<br><b>Shadow:</b> '+pa[2]+'</div><p class="small mute">Tap any point. The gold dot is where you are now on the age wheel (age '+Math.floor(age)+').</p>'+
+ '<table><tr><th>Purpose line</th><th>Number</th></tr><tr><td>Sky (B+D)</td><td>'+MX.sky+' '+E.ARC[MX.sky][0]+'</td></tr><tr><td>Earth (A+C)</td><td>'+MX.earth+' '+E.ARC[MX.earth][0]+'</td></tr><tr><td>Personal purpose</td><td>'+MX.personal+' '+E.ARC[MX.personal][0]+'</td></tr><tr><td>Male line (F+H)</td><td>'+MX.male+' '+E.ARC[MX.male][0]+'</td></tr><tr><td>Female line (G+I)</td><td>'+MX.female+' '+E.ARC[MX.female][0]+'</td></tr><tr><td>Social purpose</td><td>'+MX.social+' '+E.ARC[MX.social][0]+'</td></tr><tr><td>Spiritual purpose</td><td>'+MX.spiritual+' '+E.ARC[MX.spiritual][0]+'</td></tr></table>'+
+ '<h3>Your age wheel (2.5-year periods)</h3><div class="agegrid">'+wheel+'</div><p class="small mute">After 80 the wheel repeats. Each period carries the arcana of the point it starts on.</p></details>';
+ const py=E.personalYear(TODAY.y),pm=E.personalMonth(TODAY.y,TODAY.m);
+ const pin=[[8,'0 to 35'],[7,'36 to 44'],[6,'45 to 53'],[5,'54 and on']],chl=[2,3,1,1];
+ const numSec='<details class="acc"><summary>Numerology</summary><table><tr><th>Number</th><th>Value</th><th>Meaning</th></tr>'+
+ '<tr><td>Life Path</td><td>'+E.lifePath+'</td><td>'+E.LP_TEXT[1]+' (12/5/2000 → 3+5+2 → 10 → 1)</td></tr>'+
+ '<tr><td>Birthday</td><td>5</td><td>Adaptable, restless, curious; talent for change and persuasion.</td></tr>'+
+ '<tr><td>Attitude</td><td>8</td><td>Month + day (12+5=17): you project strength and capability.</td></tr>'+
+ '<tr><td>Expression</td><td>'+nn.expression+'</td><td>'+E.NAME_TEXT[nn.expression]+' ('+nn.expressionRaw+')</td></tr>'+
+ '<tr><td>Soul Urge</td><td>'+nn.soul+'</td><td>'+E.NAME_TEXT[nn.soul]+' Inner motivation from vowels ('+nn.soulRaw+').</td></tr>'+
+ '<tr><td>Personality</td><td>'+nn.personality+'</td><td>'+E.NAME_TEXT[nn.personality]+' How others first see you ('+nn.personalityRaw+').</td></tr></table>'+
+ '<p class="small mute">Name used: '+esc(S.name)+'. Change the spelling in Guide.</p>'+
+ '<h3>Right now</h3><p>Personal Year <b>'+py+'</b>, Personal Month <b>'+pm+'</b>. '+E.NUM_YEAR[py]+' A new 9-year cycle starts January 2027 (Personal Year 1).</p>'+
+ '<h3>Pinnacles and challenges</h3><table><tr><th>Ages</th><th>Pinnacle</th><th>Challenge</th></tr>'+pin.map((p,k)=>'<tr><td>'+p[1]+'</td><td>'+p[0]+'</td><td>'+chl[k]+'</td></tr>').join('')+'</table></details>';
+ const N=E.NATAL,houseOf=l=>E.mod(Math.floor(l/30)-6,12)+1;
+ const fmt=l=>E.SIGNS[Math.floor(l/30)]+' '+Math.floor(l%30)+'°'+String(Math.round((l%1)*60)).padStart(2,'0')+'′';
+ const READ={Sun:'Truth-seeker with a restless, searching mind; identity shows through ideas, speech and learning. Tight with Pluto, so your voice carries intensity and change.',Moon:'Deep empathy and intuition. You recharge through quiet, creative or healing routines and absorb the moods around you.',Mercury:'Fast, frank, big-picture thinker.',Venus:'Loyal and serious in love; values commitment, security and tradition.',Mars:'Assertive through diplomacy and strategy; fights for fairness.',Jupiter:'Lifelong learner; luck through ideas, teaching, publishing and travel (retrograde: wisdom comes from within).',Saturn:'Lessons around shared money, trust and security; slow-building financial wisdom (retrograde).',Uranus:'Original, unconventional creative and romantic style (generational).',Neptune:'Idealistic, imaginative (generational).',Pluto:'Transformation through communication (generational, with your Sun).','N.Node':'Growth path: caring leadership and an emotionally rooted public legacy (South Node in Capricorn: lean less on pure duty and status).',Asc:'You meet the world with charm, fairness and diplomacy.',MC:'Career calling tied to care, home, family or the public.'};
+ const glyph={Sun:'☉',Moon:'☽',Mercury:'☿',Venus:'♀',Mars:'♂',Jupiter:'♃',Saturn:'♄',Uranus:'♅',Neptune:'♆',Pluto:'♇','N.Node':'☊',Asc:'Asc',MC:'MC'};
+ const rows=Object.keys(N).map(k=>'<tr><td>'+glyph[k]+'\uFE0E '+k+(E.NATAL_RX[k]?' ℞':'')+'</td><td>'+fmt(N[k])+'</td><td>'+(k==='Asc'?'1':k==='MC'?'10':houseOf(N[k]))+'</td></tr><tr><td colspan="3" class="small mute" style="padding-top:0">'+READ[k]+'</td></tr>').join('');
+ const asp=E.natalAspects().slice(0,9).map(a=>'<tr><td>'+a.a+' '+a.name+' '+a.b+'</td><td>'+a.orb.toFixed(1)+'°</td></tr>').join('');
+ const weSec='<details class="acc"><summary>Western astrology</summary><p>Sun in <b>Sagittarius</b>, Moon in <b>Pisces</b>, Libra rising. Born 1:15 AM EST, East Elmhurst, Queens (40.77°N, 73.87°W). Whole-sign houses.</p><table><tr><th>Body</th><th>Position</th><th>House</th></tr>'+rows+'</table><h3>Tightest aspects</h3><table>'+asp+'</table><p class="note">Your Ascendant is only about 3° into Libra. If your birth time is early by roughly 10 to 20 minutes, the rising sign would be Virgo, so confirm it from your birth certificate.</p></details>';
+ const NP=E.NATAL_PILLARS,pn=['Year','Month','Day','Hour'],pk=['year','month','day','hour'];
+ const pil='<div class="pillars">'+pk.map((k,i)=>{const p={s:NP[k][0],b:NP[k][1]};return '<div'+(k==='day'?' class="dm"':'')+'><b>'+pn[i]+'</b><span class="zh">'+E.STEM[p.s]+'<br>'+E.BR[p.b]+'</span><small>'+E.STEM_P[p.s]+' '+E.BR_P[p.b]+'</small><small>'+E.ELEM[E.STEM_E[p.s]]+' '+E.ANIMAL[p.b]+'</small></div>';}).join('')+'</div>';
+ const cnt=[0,0,0,0,0];pk.forEach(k=>{cnt[E.STEM_E[NP[k][0]]]++;cnt[E.BR_E[NP[k][1]]]++;});
+ const lk=E.luckAt(TODAY.y,TODAY.m,TODAY.d,S.gender);
+ const lrows=lk.list.slice(0,8).map(p=>{const sc=E.luckScore(p);const isc=lk.cur&&lk.cur.i===p.i;return '<tr'+(isc?' style="font-weight:700"':'')+'><td>'+p.startY+'–'+(p.startY+10)+'</td><td class="num">'+E.STEM[p.s]+E.BR[p.b]+'</td><td>'+sc.tg.name+' / '+sc.tb.name+(isc?' (now)':'')+'</td></tr>';}).join('');
+ const chSec='<details class="acc"><summary>Chinese astrology</summary><p><b>Metal Dragon</b> (Geng Chen). Day Master: <b>Ding Fire</b>, a candle flame. Born in the Pig month, Rooster day, Ox hour.</p>'+pil+
+ '<p>Elements across the four pillars: '+E.ELEM.map((e,i)=>e+' '+cnt[i]).join(' · ')+'. A common reading: Ding Fire in a water month surrounded by Metal is a wealth-heavy chart, so Wood (support) and Fire (peers) tend to feel good, while heavy Metal or Water periods feel demanding.</p>'+
+ '<p>Natal links: Dragon and Rooster form a <b>six harmony</b> (year and day branches), and Rooster with Ox is half of a Snake–Rooster–Ox Metal alliance, so a Snake day completes it. Watch Dog days (clash the Dragon) and Rabbit days (clash your Rooster day seat).</p>'+
+ '<p class="small mute">Na Yin: year White Wax Metal, month Roof Tile Earth, day Fire Beneath the Mountain, hour Wall Earth.</p>'+
+ '<h3>10-year luck pillars ('+S.gender+' order)</h3><table><tr><th>Years</th><th>Pillar</th><th>Stem / branch</th></tr>'+lrows+'</table><p class="small mute">Starts around Aug 2001 (male order) or Feb 2010 (female order). Change in Guide.</p></details>';
+ const cn=nn.chNumber;
+ const chaSec='<details class="acc"><summary>Chaldean numbers</summary><table><tr><th>Number</th><th>Planet</th><th>Meaning</th></tr><tr><td>Birth 5</td><td>Mercury</td><td>'+PL_TEXT.Mercury+'</td></tr><tr><td>Destiny 10 → 1</td><td>Sun</td><td>'+PL_TEXT.Sun+'</td></tr><tr><td>Name '+nn.chCompound+' → '+cn+'</td><td>'+E.CH_PLANET[cn]+'</td><td>'+PL_TEXT[E.CH_PLANET[cn]]+'</td></tr></table><p class="small mute">Letters use the Chaldean table (no 9). Your name is '+nn.words.map(w=>w.w+' '+w.ch).join(', ')+'. Best weekdays: Sunday and Wednesday, the days of your planets.</p></details>';
+ const proj='<details class="acc"><summary>Life chapters</summary><p class="small mute">Major transits from birth to age 60 are in the Years tab. Quick map:</p><table><tr><th>Ages</th><th>Chapter</th></tr><tr><td>0 to 35</td><td>Pinnacle 8: building power, money, authority</td></tr><tr><td>21 to 31</td><td>Luck pillar 庚寅: wealth and resource support; building your base</td></tr><tr><td>29 to 31</td><td>Saturn return: serious, defining reset (2029 to 2031)</td></tr><tr><td>36 to 44</td><td>Pinnacle 7: research, spirituality, specialization</td></tr><tr><td>45 to 53</td><td>Pinnacle 6: family, community, responsibility</td></tr></table></details>';
+ return '<h2 style="margin-top:14px">Your blueprint</h2><p class="small mute">Dec 5, 2000 · 1:15 AM · East Elmhurst, Queens, NY</p>'+mxSec+numSec+weSec+chSec+chaSec+proj;}
+
+
+/* ---------- ASK ---------- */
+function ctx(){
+ const {y,m,d}=S.date,i=info(y,m,d),D=i.detail,nn=nameN();
+ let t='PERSON: Nathaniel (name used: '+S.name+'), born Dec 5, 2000, 1:15 AM, East Elmhurst, Queens NY.\n'+
+ 'NATAL: Sun Sagittarius 13 (3rd house), Moon Pisces 26 (6th), Libra rising 3, Mercury Sag, Venus Capricorn, Mars Libra, Jupiter Gemini Rx, Saturn Taurus Rx, Sun conjunct Pluto. Chinese: Metal Dragon, Ding Fire Day Master, pillars Geng-Chen, Ding-Hai, Ding-You, Xin-Chou. Numerology: Life Path 1, Birthday 5, Expression '+nn.expression+', Soul Urge '+nn.soul+', Personality '+nn.personality+'. Chaldean: birth 5 Mercury, destiny 1 Sun, name '+nn.chNumber+' '+E.CH_PLANET[nn.chNumber]+'. Matrix of Destiny: A5 B12 C2 D19 center 11, personal purpose 11, social 4. Current Matrix period (ages 25-27.5): arcana 8 Justice.\n\n';
+ t+='SELECTED DATE: '+fdate(S.date,true)+' (today is '+fdate(TODAY,true)+'). Overall rating: '+i.label+' (avg '+i.avg.toFixed(2)+' on a -2 to +2 scale).\n';
+ E.SYS.forEach(k=>{const x=D[k];t+='- '+SYSN[k]+' ['+i.subs[k]+']: '+(x.none?'n/a':x.head+'. '+(x.lines||[]).join(' ')+' Lean into: '+(x.doIt||'-')+' Watch for: '+(x.avoid||'-'))+'\n';});
+ t+='\nNEXT 7 DAYS:\n';
+ for(let k=1;k<=7;k++){const o=E.addDays(S.date,k),w=info(o.y,o.m,o.d);t+=fdate(o)+': '+w.label+' (Personal Day '+w.detail.numerology.pd+', Moon in '+E.SIGNS[w.detail.western.ms]+', '+w.detail.chinese.officer[2]+' day)\n';}
+ try{const ph=E.planetaryHours(y,m,d);t+='\nFAVORED PLANETARY HOURS that day (Mercury/Sun/Jupiter, New York time): '+ph.hours.filter(h=>['Mercury','Sun','Jupiter'].includes(h.planet)).map(h=>h.planet+' '+tf.format(h.start)+'-'+tf.format(h.end)).join('; ')+'\n';}catch(e){}
+ const yr=yinfo(y);t+='\nYEAR '+y+': '+yr.label+', Personal Year '+yr.py+', '+E.pillarName(yr.cy.p)+'. '+E.NUM_YEAR[yr.py];
+ return t;}
+const SYSTEM_PROMPT='You are the guide inside Nathaniel\'s personal almanac, which blends the Matrix of Destiny, numerology, Western astrology, Chinese astrology (Bazi) and Chaldean numbers. Answer using the data provided below, naming which system supports each point. When he describes plans, say how the day fits them, suggest better timing from the next 7 days or the favored planetary hours, and offer one concrete step. When he wants inspiration, give a short, specific intention or reflection rooted in his chart. Be warm, practical and honest: these are reflective traditions, not predictions, so never state outcomes as certain, and do not give medical, legal or financial directives. If asked for something the data does not cover, say so. Keep answers under 170 words, plain sentences, no headings, minimal bullets.\n\n';
+const ASK_CHIPS=['What should I focus on today?','I have an important conversation planned. How do I approach it?','Which day this week is best to start something new?','Give me a morning intention','Explain my current Matrix period','What does today\'s Chinese day officer mean for me?'];
+function fmtMsg(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');}
+function viewAsk(){
+ const msgs=S.chat.map(c=>'<div class="msg '+c.r+'">'+fmtMsg(c.t)+'</div>').join('')+(S.busy?'<div class="msg a mute">Reading your chart…</div>':'');
+ return '<h2 style="margin-top:14px">Ask your almanac</h2><p class="small mute">Answers use the date selected on Today (<b>'+fdate(S.date)+'</b>, rated '+info(S.date.y,S.date.m,S.date.d).label+') plus your full chart. Tell it what you plan to do.</p>'+
+ (S.chat.length?'':'<div class="chips">'+ASK_CHIPS.map((c,k)=>'<button data-act="chip" data-k="'+k+'">'+esc(c)+'</button>').join('')+'</div>')+
+ '<div id="msgs">'+msgs+'</div><div class="askbox"><textarea id="q" rows="2" placeholder="e.g. I\'m pitching a client at 2pm. Good timing?" aria-label="Your question">'+esc(S.draft)+'</textarea><button class="go" data-act="send"'+(S.busy?' disabled':'')+'>Ask</button></div>'+
+ (S.chat.length?'<button class="back" data-act="clear">Clear conversation</button>':'');}
+async function send(text){
+ text=(text||'').trim();if(!text||S.busy)return;
+ S.chat.push({r:'u',t:text});S.draft='';S.busy=true;render();window.scrollTo(0,document.body.scrollHeight);
+ try{
+  const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,system:SYSTEM_PROMPT+ctx(),messages:S.chat.map(c=>({role:c.r==='u'?'user':'assistant',content:c.t}))})});
+  const data=await res.json();
+  const out=(data.content||[]).map(b=>b.type==='text'?b.text:'').filter(Boolean).join('\n');
+  S.chat.push({r:'a',t:out||'I could not get an answer just now. Please try again.'});
+ }catch(e){S.chat.push({r:'a',t:'I could not reach the assistant. This feature works when the almanac is opened inside Claude. Please try again there.'});}
+ S.busy=false;render();window.scrollTo(0,document.body.scrollHeight);}
+
+/* ---------- GUIDE ---------- */
+function viewGuide(){
+ return '<h2 style="margin-top:14px">Settings</h2><h3>Name spelling</h3><div class="chips"><button data-act="name" data-v="Nathaniel Jadiah Washington" aria-pressed="'+(S.name==='Nathaniel Jadiah Washington')+'">Jadiah</button><button data-act="name" data-v="Nathaniel Jediah Washington" aria-pressed="'+(S.name==='Nathaniel Jediah Washington')+'">Jediah</button></div><input type="text" id="nm" value="'+esc(S.name)+'" aria-label="Full name"><p class="small mute">Changes your Expression, Soul Urge, Personality and Chaldean name numbers, and the Chaldean day score. Jadiah gives Expression 4; Jediah gives 8.</p>'+
+ '<h3>Luck pillar order</h3><div class="chips"><button data-act="gender" data-v="male" aria-pressed="'+(S.gender==='male')+'">Male order</button><button data-act="gender" data-v="female" aria-pressed="'+(S.gender==='female')+'">Female order</button></div><p class="small mute">Chinese 10-year luck pillars run forward or backward depending on gender and birth-year polarity.</p>'+
+ '<h2>How a day is scored</h2><p>Each system gives −2 to +2. Average above about 1 is Excellent, 0.5 and up Good, near zero Mixed, below Challenging. If one system is strongly positive and another strongly negative, the day is <b>Conflicted</b>.</p>'+
+ '<div class="rowt"><b>Matrix of Destiny</b><p>Your age wheel (period arcana) plus a daily overlay: period arcana + day + month, reduced to 22. The Matrix has no traditional daily forecast, so the daily layer is a transparent overlay, not canon.</p></div>'+
+ '<div class="rowt"><b>Numerology</b><p>Personal Day from your Personal Year and Month. Days 1 and 5 (your Life Path and birthday) score highest; 2, 4 and 9 are friction or wrap-up days for you.</p></div>'+
+ '<div class="rowt"><b>Western</b><p>Moon sign against your Sun and Moon, Sun season, moon phase, Mercury retrograde. Positions are calculated, accurate to about half a degree.</p></div>'+
+ '<div class="rowt"><b>Chinese</b><p>Day pillar against your four pillars (harmony, clash, harm, punishment), day stem as a Ten God to your Ding Day Master, and the 12 day officers.</p></div>'+
+ '<div class="rowt"><b>Chaldean</b><p>Weekday planet against your planets: Mercury (birth 5), Sun (destiny 1) and your name planet, using classical planetary friendships.</p></div>'+
+ '<p class="note">These are traditions, not science. Use the ratings as a reflective planning aid, and never for medical, legal or financial decisions.</p>';}
+
+/* ---------- shell ---------- */
+const TABS=[['today','Today'],['cal','Month'],['years','Years'],['me','Chart'],['ask','Ask'],['guide','Guide']];
+function render(){
+ const v={today:viewToday,cal:viewCal,years:viewYears,me:viewMe,ask:viewAsk,guide:viewGuide}[S.tab]();
+ document.getElementById('app').innerHTML='<header class="top"><h1>Nathaniel\u2019s Almanac</h1><p>Matrix · Numerology · Western · Chinese · Chaldean</p></header>'+v;
+ document.getElementById('tabs').innerHTML=TABS.map(t=>'<button data-act="tab" data-t="'+t[0]+'" '+(S.tab===t[0]?'aria-current="true"':'')+'>'+t[1]+'</button>').join('');
+}
+function go(tab){S.tab=tab;render();window.scrollTo(0,0);}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
+ if(a==='tab')go(t.dataset.t);
+ else if(a==='day'){S.date={y:+t.dataset.y,m:+t.dataset.m,d:+t.dataset.d};go('today');}
+ else if(a==='shift'){S.date=E.addDays(S.date,+t.dataset.n);render();}
+ else if(a==='today'){S.date={...TODAY};render();}
+ else if(a==='cshift'){let m=S.cal.m+ +t.dataset.n,y=S.cal.y;if(m<1){m=12;y--;}if(m>12){m=1;y++;}S.cal={y,m};render();}
+ else if(a==='year'){S.yr=+t.dataset.y;go('years');}
+ else if(a==='yback'){S.yr=null;render();}
+ else if(a==='ymode'){S.yrMode=t.dataset.v;render();}
+ else if(a==='month'){S.cal={y:+t.dataset.y,m:+t.dataset.m};go('cal');}
+ else if(a==='pt'){S.pt=t.dataset.k;const sc=window.scrollY;render();window.scrollTo(0,sc);}
+ else if(a==='name'){S.name=t.dataset.v;render();}
+ else if(a==='gender'){S.gender=t.dataset.v;render();}
+ else if(a==='radar'){S.radar=t.dataset.v;const sc=window.scrollY;render();window.scrollTo(0,sc);}
+ else if(a==='chip'){send(ASK_CHIPS[+t.dataset.k]);}
+ else if(a==='send'){send(S.draft);}
+ else if(a==='clear'){S.chat=[];render();}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.pt')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
+document.addEventListener('change',e=>{if(e.target.dataset.act==='pick'&&e.target.value){const [y,m,d]=e.target.value.split('-').map(Number);S.date={y,m,d};render();}});
+document.addEventListener('input',e=>{if(e.target.id==='q')S.draft=e.target.value;if(e.target.id==='nm'&&e.target.value.trim().length>2){S.name=e.target.value;}});
+document.addEventListener('focusout',e=>{if(e.target.id==='nm')render();});
+render();
+})();
+
+</script>
+</body></html>
